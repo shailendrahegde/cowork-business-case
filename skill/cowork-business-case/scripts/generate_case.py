@@ -144,11 +144,17 @@ INDUSTRY = A.get("industry") or (trow["Industry"].lower() if trow else "business
 SYNTH = False   # Rule 43: the deck never judges whether the data is real; it describes the file and inputs given
 SYN = ""
 
-# period
+# period: the answers file, then period.json beside the export (prepare_export.py), then dates in the file name,
+# then the 30 days ending the session date or today (the window the A365 prompt asks for), marked assumed
+per = dict(A.get("period") or {})
+_pj = os.path.join(os.path.dirname(os.path.abspath(args.export)), "period.json")
+if not per.get("end") and os.path.exists(_pj): per = json.load(open(_pj))
 m = re.search(r"(\d{4}-\d{2}-\d{2})_to_(\d{4}-\d{2}-\d{2})", os.path.basename(args.export))
-per = A.get("period") or {}
-D0 = datetime.date.fromisoformat(per.get("start") or m.group(1))
-D1 = datetime.date.fromisoformat(per.get("end") or m.group(2))
+if not per.get("end") and m: per = {"start": m.group(1), "end": m.group(2), "source": "file name"}
+if not per.get("end"): per = {"end": A.get("session_date") or datetime.date.today().isoformat(), "source": "assumed"}
+D1 = datetime.date.fromisoformat(per["end"])
+D0 = datetime.date.fromisoformat(per["start"]) if per.get("start") else D1 - datetime.timedelta(days=29)
+PERIOD_SRC = per.get("source") or "answers"
 DSESS = datetime.date.fromisoformat(A.get("session_date") or D1.isoformat())
 DAYS = (D1 - D0).days + 1
 def dfmt(d, year=True): return f"{reg(d.day)} {d.strftime('%b')}" + (f" {reg(d.year)}" if year else "")
@@ -1426,6 +1432,8 @@ nl = ["Label definitions: Billed = cost from the usage export. Assisted = modele
       f"Derived = arithmetic on other figures. Scenario = a modeled KPI change at a stated input. Illustrative = an assumption the tool chose ({DAYWK_SHORT} of team time where a priority use case's team time was not answered, and the three team-time levels on the other use cases page; 160-hour month is a convention). "
       "Library defaults used where a question was not answered are marked 'assumed'.",
       f"Totals: {usd2(TOT_C)} billed, {n1(TOT_H)} assisted hours, {n0(TOT_S)} sessions, {USERS}, {PERIOD_TO}. Cowork users: {USERS_SRC}. Sub-category rows show {usd2(ROWCOST)}; the remaining {usd2(max(TOT_C - ROWCOST, 0))} is withheld or overlapping."]
+if PERIOD_SRC == "assumed":
+    nl.append(f"Period: the export carries no dates, so it is read as the {DAYS} days to {dfmt(D1)}, the window the A365 Business Analytics prompt asks for.")
 if TOTALS_NOTE: nl.append(TOTALS_NOTE)
 else: nl.append("Totals source: " + ("the answers file" if "answers" in (src_s, src_u, src_h, src_c) else "the period totals file for this export") + ".")
 if PATH == "kpi":
@@ -1553,7 +1561,7 @@ def title_of(key):
         if p.get("op") in ("add_text_box",) and p.get("fontFamily") == HF and p.get("sizePt") in (24, 30): return p["text"]
     return ""
 def scen(p): return {pc(r): round(p["val"](r), 2) for r in SCEN}
-calc = dict(export=os.path.basename(args.export), period=[D0.isoformat(), D1.isoformat()], days=DAYS, industry=INDUSTRY, users_label=USERS, users_source=src_u,
+calc = dict(export=os.path.basename(args.export), period=[D0.isoformat(), D1.isoformat()], period_source=PERIOD_SRC, days=DAYS, industry=INDUSTRY, users_label=USERS, users_source=src_u,
             totals=dict(sessions=TOT_S, users=TOT_U, hours=TOT_H, cost=TOT_C, source=dict(sessions=src_s, users=src_u, hours=src_h, cost=src_c)),
             rowcost=round(ROWCOST, 2), labor_rate=RATE, recapture=REC, value_per_hour=VAL, path=PATH,
             break_even=dict(hours=round(BE_TOT, 2), per_user=round(BE_U, 2), per_user_alt=round(BE_U_ALT, 2), alt_rate=ALT,

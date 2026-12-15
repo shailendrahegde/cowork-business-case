@@ -47,7 +47,7 @@ Slide references such as "slide 4" and "slides 6 to 10" are resolved from the fi
 | Field | Required | Meaning |
 |---|---|---|
 | `industry` | no | Label used in the intro and notes. Default: the `Industry` column of the period-totals file, lower-cased. |
-| `period.start`, `period.end` | no | ISO dates. Default: parsed from the export file name (`_YYYY-MM-DD_to_YYYY-MM-DD`). |
+| `period.start`, `period.end` | no | ISO dates. Default: `period.json` beside the clean export (written by `prepare_export.py`), else dates in the export's file name (`_YYYY-MM-DD_to_YYYY-MM-DD`), else the 30 days ending `session_date` or today, marked assumed in the notes. |
 | `session_date` | no | Date shown in source lines. Default: the period end. |
 | `labor_rate` | yes | Loaded labor rate, $/hour. Used only in the cost check. |
 | `labor_rate_source` | no | `"answer"` (default) or `"assumed"`. |

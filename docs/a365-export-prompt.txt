@@ -1,9 +1,0 @@
-Create one downloadable CSV of Cowork activity for my group for the last 30 calendar days, ending today inclusive.
-
-Group by Domain, Category, and Sub-category only. Include only rows where all quantitative values are available—exclude suppressed or blank rows.
-
-Use these columns in this exact order:
-
-Sessions, Assisted hours (modeled), Billed cost attributed (USD), Distinct users, Domain, Category, Sub-category
-
-Sort by Sessions from highest to lowest. Return only the CSV download link.

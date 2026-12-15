@@ -105,8 +105,9 @@ ok("prepare_export: Step 1 question has the four choices, no list inside (Rules 
    and len(_q[0]["question"].split(": ", 1)[-1].split()) <= 15 and _uc[2]["sub_category"] not in _q[0]["question"], _q)
 _kc = subprocess.run(["python3", f"{SK}/scripts/prepare_export.py", _ex, "--out", tempfile.mkdtemp(), "--kpi-card", "C", "d"], capture_output=True, text=True)
 _kq = json.loads(_kc.stdout).get("kpi_card", []) if _kc.returncode == 0 else []
-ok("prepare_export: KPI card for typed letters, suggested KPI first, three each (Rule 52)",
+ok("prepare_export: KPI card for typed letters, suggested KPI first, three each, no added 'other' option (Rule 52)",
    len(_kq) == 2 and all(len(q["options"]) == 3 and q["options"][0]["label"].endswith("(suggested)") and not any(o["label"].endswith("(suggested)") for o in q["options"][1:]) for q in _kq)
+   and "own_kpi" not in json.loads(_kc.stdout)
    and _kq[0]["header"] == "KPI for C" and _kq[1]["header"] == "KPI for D" and all(q["question"].startswith("■□□□ Which KPI should ") for q in _kq), _kq[:1])
 ok("prepare_export: plain-text fallback table with one-word reply", "| Use case | Cowork cost | KPI it would track |" in _tm and "Reply **yes**" in _tm and "**C D**" in _tm)
 ok("SKILL: table card and question in one turn, fallback if the card fails (Rule 51)", "`render_ui` with `step1_card`" in S and "`step1_question`" in S and "If `render_ui` fails, send `use_case_table_md`" in S)
@@ -175,22 +176,36 @@ with open(_xx, "w", newline="") as _f:
     _w = _c3.DictWriter(_f, list(_hr[0].keys())); _w.writeheader()
     for r in _hr: _w.writerow(dict(r, **{"Billed cost attributed (USD)": f"${float(r['Billed cost attributed (USD)']):,.2f}"}))
     _w.writerow(dict(_hr[0], **{"Sub-category": "Hidden Row", "Sessions": "<5"}))
-_r0 = subprocess.run(["python3", f"{SK}/scripts/prepare_export.py", _xx, "--out", _xd], capture_output=True, text=True)
-_r1 = subprocess.run(["python3", f"{SK}/scripts/prepare_export.py", _xx, "--out", _xd, "--last-days", "30", "--ending", "2026-12-15"], capture_output=True, text=True)
-_r2 = subprocess.run(["python3", f"{SK}/scripts/prepare_export.py", _xx, "--out", _xd, "--period", "2026-11-16", "2026-12-15"], capture_output=True, text=True)
-_j1 = json.loads(_r1.stdout or "{}"); _j2 = json.loads(_r2.stdout or "{}")
+_r0 = subprocess.run(["python3", f"{SK}/scripts/prepare_export.py", _xx, "--out", _xd, "--ending", "2026-12-15"], capture_output=True, text=True)
+_r2 = subprocess.run(["python3", f"{SK}/scripts/prepare_export.py", _xx, "--out", tempfile.mkdtemp(), "--period", "2026-11-01", "2026-11-30"], capture_output=True, text=True)
+_j1 = json.loads(_r0.stdout or "{}"); _j2 = json.loads(_r2.stdout or "{}")
+_pjp = os.path.join(_xd, "period.json"); _pjs = json.load(open(_pjp)) if os.path.exists(_pjp) else {}
+_before = sorted(os.listdir(_xd))
 _r3 = subprocess.run(["python3", f"{SK}/scripts/prepare_export.py", _xx, "--out", _xd, "--kpi-card", "A", "B"], capture_output=True, text=True)
-_cl = list(_c3.DictReader(open(os.path.join(_xd, "export_2026-11-16_to_2026-12-15.csv")))) if _r1.returncode == 0 else []
-ok("A365 export: no dates in the name stops with the fix named; --last-days and --period give the 30 days (v0.15)",
-   _r0.returncode != 0 and "--last-days 30 --ending" in _r0.stderr and _j1.get("period") == {"start": "2026-11-16", "end": "2026-12-15"}
-   and _j1.get("period_source") == "given" and _j2.get("period") == _j1.get("period")
-   and _r3.returncode == 0 and len(json.loads(_r3.stdout or "{}").get("kpi_card", [])) == 2, (_r0.stderr[-160:], _j1.get("period"), _j2.get("period"), _r3.stderr[-160:]))
+_cl = list(_c3.DictReader(open(os.path.join(_xd, "export.csv")))) if _r0.returncode == 0 else []
+ok("A365 export: no dates anywhere is read as the 30 days ending today, marked assumed and never asked; dates the user gives win; a follow-up call writes nothing (v0.15)",
+   _r0.returncode == 0 and _j1.get("period") == {"start": "2026-11-16", "end": "2026-12-15"} and _j1.get("period_source") == "assumed"
+   and _pjs == {"start": "2026-11-16", "end": "2026-12-15", "source": "assumed"} and _j1.get("export_csv", "").endswith("export.csv")
+   and _j2.get("period") == {"start": "2026-11-01", "end": "2026-11-30"} and _j2.get("period_source") == "given"
+   and _r3.returncode == 0 and len(json.loads(_r3.stdout or "{}").get("kpi_card", [])) == 2 and sorted(os.listdir(_xd)) == _before,
+   (_r0.stderr[-160:], _j1.get("period"), _j2.get("period"), _before, sorted(os.listdir(_xd))))
 ok("A365 export: '$1,234.50' costs read as numbers; a hidden value drops the row and names it in the notes (v0.15)",
    [round(u["cost"], 2) for u in _j1.get("use_cases", [])] == [round(u["cost"], 2) for u in _uc] and not any("$" in r["Billed cost attributed (USD)"] for r in _cl)
    and any("Hidden Row" in n for n in _j1.get("export_notes", [])), (_j1.get("export_notes"), _cl[:1]))
-ok("SKILL: the export request points to A365 Business Analytics with the exact prompt; period from the message (v0.15)",
+ok("SKILL: the export request points to A365 Business Analytics with the exact prompt; the period is never asked (v0.15)",
    "a365analytics.cloud.microsoft/InteractiveInsights" in S and "> Sort by Sessions from highest to lowest. Return only the CSV download link." in S
-   and "--last-days 30 --ending <the user's local date>" in S and "Which 30 days does this export cover?" in S)
+   and "Never ask for the period." in S and "--ending <the user's local date>" in S and "Which 30 days" not in S + C and "Export period" not in S + C and "--last-days" not in S)
+_ah = json.load(open(f"{SK}/examples/answers_example_hr.json")); _ah.pop("period", None); _ah.pop("session_date", None)
+json.dump(_ah, open(os.path.join(_xd, "answers.json"), "w"))
+_g = subprocess.run(["python3", f"{SK}/scripts/generate_case.py", "--export", os.path.join(_xd, "export.csv"), "--answers", os.path.join(_xd, "answers.json"), "--out", os.path.join(_xd, "out")], capture_output=True, text=True)
+_gc = json.load(open(os.path.join(_xd, "out", "calc.json"))) if _g.returncode == 0 else {}
+ok("A365 export: the deck reads the assumed period from period.json and its notes say so (v0.15)",
+   _gc.get("period") == ["2026-11-16", "2026-12-15"] and _gc.get("period_source") == "assumed"
+   and any("the window the A365 Business Analytics prompt asks for" in open(p, encoding="utf-8").read() for p in glob.glob(os.path.join(_xd, "out", "b*.json"))),
+   (_g.returncode, _g.stderr[-300:], _gc.get("period")))
+ok("Own KPI: the first card and 'Change a KPI' say the user can name their own; the card's text field takes it (Part 8) (v0.15)",
+   any(o["label"] == "Change a KPI" and o["description"].endswith("pick another KPI or name your own") for o in _q[0]["options"]) and "or name your own" in _ct
+   and "Describe another option" in S and "Describe another option" in C and "### 3. User-submitted KPIs" in C and "My own KPI" not in S + C)
 ok("Expectations up front: the export request and the first card both give the 3 steps and about 8 minutes (Rule 48)",
    "It takes about 8 minutes in 3 steps: choose use cases and KPIs, answer about 6 quick questions," in S and "Expectations come first" in C and "Your Cowork business case: 3 steps, about 8 minutes" in I)
 ok("Progress squares: one per block (choose, each use case, settings); no 'Step N of 3' in questions; none on the deck reply (Rule 48)",

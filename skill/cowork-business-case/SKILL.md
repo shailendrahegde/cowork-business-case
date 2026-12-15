@@ -66,18 +66,15 @@ Do not ask anything else until the export is attached.
 
 ## Step 2. Read it, then show the choices (required before any question)
 
-Run `python3 scripts/prepare_export.py <export> --out working/case`. The period comes from the file
-name. A CSV downloaded from A365 Business Analytics may have no dates in its name: then pass the period
-the user gave. "The last 30 days, ending today" (the window the A365 prompt asks for) is
-`--last-days 30 --ending <the user's local date>`; named dates are `--period <start> <end>`. If neither
-the file name nor the message gives the period, ask one card first: header "Export period", question
-"Which 30 days does this export cover?", options "The 30 days ending today" and "The 30 days ending
-yesterday" (each with its dates, worked out in code), typed dates allowed. It comes before Step 1, so it
-has no squares. Costs written with "$" or thousands separators are read as numbers; a row whose numbers
-are missing or hidden is left out and named in `export_notes`.
+Run `python3 scripts/prepare_export.py <export> --out working/case --ending <the user's local date>`.
+Never ask for the period. The A365 prompt exports the last 30 days, ending the day it runs, so the
+period is the 30 days ending today, marked "assumed" in the deck's notes. Dates in the file name take
+its place, and so do dates the user mentions in passing (`--period <start> <end>`). Costs written with
+"$" or thousands separators are read as numbers; a row whose numbers are missing or hidden is left out
+and named in `export_notes`.
 
-The script writes a clean CSV and period
-totals and prints the period, the totals, every use case sorted by cost with its three library KPIs and
+The script writes the clean export (`export.csv`), `period.json` and, when the export has them, period
+totals, and prints the period, the totals, every use case sorted by cost with its three library KPIs and
 row letter, and four ready-made pieces: `step1_card`, `step1_question`, `pick_card` (with `pick_level`)
 and `use_case_table_md`.
 If it cannot find the table, ask the user for that one thing.
@@ -104,7 +101,7 @@ Write "at least {N} people" only if you name people at all; never a total group 
 ## Step 3. Ask the questions (decision budget, Rules 48 and 52)
 
 Every question is a card (`core-AskUserQuestion`) and every answer is a tap; the user never has to
-type. Cowork's question card does not show the card's header, and the fill line on the first card
+type (they can name their own KPI in the card's text field). Cowork's question card does not show the card's header, and the fill line on the first card
 cannot be redrawn, so every question's text starts with squares that show how far the user is
 (Rule 48): one square per block (choosing use cases and KPIs, then one per use case, then settings),
 filled up to the current block. Step 1 questions start with the squares alone ("■□□□ Build the case
@@ -140,8 +137,12 @@ option description. "Don't know" is always a quiet option. Aim for about 6 taps 
      alone, labelled `progress.skip_kpis.settings` ("■■ Last one:").
    - A typed reply: letters or names mean "Pick other use cases" (skip the list and go to its KPI
      card); "KPI" means "Change a KPI"; "skip" means "Skip KPIs".
-   A KPI the user types instead of picking is kept; if it is a lagging outcome, keep it as the outcome
-   and model one of its leading activities (Rule 37).
+   - **Their own KPI**, typed in a KPI card's own text field ("Describe another option") or in chat
+     instead of picked: follow Part 8, section 3 of the rules file. The lens comes from the KPI's
+     wording; a lagging outcome stays as the outcome and one of its leading activities is modeled
+     (Rule 37); its questions are written for this session and labelled so. Pass it to the generator
+     as a typed KPI (`generator_answers_schema.md`). Never add an option for it: the card's text field
+     already takes it.
 2. **Step 2 of 3, a few quick questions.** One card per chosen use case, in the order chosen, each
    question starting with that use case's label from `progress` ("■■□□ Production Planning:"; the
    label names the use case, so the question can say "this work"). For each KPI: time on the work, then the library's slot questions, adapted (Part 8 of
@@ -168,7 +169,7 @@ Write the answers to `working/case/answers.json` in the shape `generator_answers
 (see `examples/answers_example_sales.json`). Use the user's own nouns in `words`. Then run:
 
 ```
-python3 scripts/generate_case.py --export <clean csv> --answers working/case/answers.json --out working/case/out
+python3 scripts/generate_case.py --export working/case/export.csv --answers working/case/answers.json --out working/case/out
 ```
 
 It prints slide titles, the writing lint and any layout errors, and writes `b1.json, b2.json, …`,
@@ -219,7 +220,7 @@ This skill builds one thing: a business case for a team's Cowork spend from that
 
 ## Guardrails
 - **Never make up a number.** Every figure on a slide or in the notes comes from the export, the user's answers, a labelled library default, or a calculation over those. The generator's number check stops the build on any figure it cannot trace; never bypass it or edit the batches by hand.
-- **Missing or unreadable data.** If the export cannot be read, say which file failed and ask for it again; never invent its contents. If a column, the period or the totals are missing, ask for that one thing. If the user answers "Don't know", use the library default and label it "assumed" on the inputs slide and in the notes.
+- **Missing or unreadable data.** If the export cannot be read, say which file failed and ask for it again; never invent its contents. If a column is missing, ask for that one thing. Never ask for the period or the totals: the period defaults to the 30 days ending today (Step 2), and an export without totals is summed by row, which the deck's notes say. If the user answers "Don't know", use the library default and label it "assumed" on the inputs slide and in the notes.
 - **Not in the library.** If a sub-category has no library row, say so, propose activity KPIs written for the session under Rules 37 and 38, and label them "written for this session".
 - **Ask before risky actions.** Build only a new deck in the user's own OneDrive. Never overwrite or edit an existing deck unless the user names it and asks for the change. Never send, share or post the deck, or email anyone; delivery is the link in chat.
 - **No promises.** Results are modeled until the owner reads them in their own system. Write "could", never "will" or "saves". The deck carries no ask, recommendation or funding request.

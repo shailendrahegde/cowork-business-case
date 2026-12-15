@@ -14,5 +14,5 @@ jobs:
           python-version: "3.12"
       - name: Skill checks
         run: python3 skill/cowork-business-case/scripts/verify_skill.py
-      - name: The zip matches the skill source
+      - name: The zip matches the skill and stays within Cowork's file limit
         run: python3 tools/build_dist.py --check

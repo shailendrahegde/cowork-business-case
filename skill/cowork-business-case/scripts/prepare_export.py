@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Read a Cowork usage export (.xlsx or .csv), normalise it, and print the session summary.
 
-    python3 prepare_export.py <export.xlsx|csv> --out <dir> [--industry name]
-    python3 prepare_export.py <export.csv> --out <dir> --last-days 30 --ending 2026-12-15   (no dates in the file name)
-    python3 prepare_export.py <export.csv> --out <dir> --period 2026-11-16 2026-12-15
+    python3 prepare_export.py <export.xlsx|csv> --out <dir> --ending 2026-12-15 [--industry name]   (--ending: the user's local date)
+    python3 prepare_export.py <export.xlsx|csv> --out <dir> --period 2026-11-16 2026-12-15   (only for dates the user gave)
     python3 prepare_export.py <export.xlsx|csv> --out <dir> --kpi-card C D   (letters, names or the pick card's answers)
     python3 prepare_export.py <export.xlsx|csv> --out <dir> --within "<names picked>" --level domain   (large exports)
 
-Writes <dir>/export_<start>_to_<end>.csv and <dir>/period_totals.csv in the shape generate_case.py
-reads, and prints JSON: period, totals, every use case sorted by cost with its three library KPIs,
+The period is never asked. Dates the user gave (--period) come first, then dates in the file name or the
+export; otherwise it is the 30 days ending --ending (default today), the window the A365 Business Analytics
+prompt asks for, marked "assumed".
+
+Writes <dir>/export.csv, <dir>/period.json and, when the export has totals, <dir>/period_totals.csv, in the
+shape generate_case.py reads (follow-up calls write nothing), and prints JSON: period, totals, every use case sorted by cost with its three library KPIs,
 the Step 1 table card (`step1_card`, for render_ui), the Step 1 question (`step1_question`, for
 AskUserQuestion), the tap list for "Pick other use cases" (`pick_card`, at the level in `pick_level`)
 and a plain-text fallback table (`use_case_table_md`).
@@ -43,9 +46,8 @@ def parse_period(text):
 
 ap = argparse.ArgumentParser(); ap.add_argument("export"); ap.add_argument("--out", required=True)
 ap.add_argument("--industry", default="")
-ap.add_argument("--period", nargs=2, metavar=("START", "END"), default=None, help="reporting period when the file name has none (YYYY-MM-DD YYYY-MM-DD)")
-ap.add_argument("--last-days", type=int, default=None, help="reporting period as the N calendar days ending --ending (the A365 export: 30, ending the day it was made)")
-ap.add_argument("--ending", default=None, help="last day for --last-days, the user's local date (YYYY-MM-DD)")
+ap.add_argument("--period", nargs=2, metavar=("START", "END"), default=None, help="dates the user gave in passing (YYYY-MM-DD YYYY-MM-DD); never ask for them")
+ap.add_argument("--ending", default=None, help="the user's local date (YYYY-MM-DD). With no dates given or in the file, the period is the 30 days ending it")
 ap.add_argument("--kpi-card", nargs="*", default=None, help="row letters or names (e.g. C D): print the KPI card for those use cases")
 ap.add_argument("--within", nargs="*", default=None, help="domain or category names picked on a group card: print the next card (Rule 53)")
 ap.add_argument("--level", default=None, choices=["domain", "category"], help="which level the --within names are")
@@ -77,19 +79,16 @@ else:
     with open(a.export, newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f): rows.append({canon(k): v for k, v in r.items() if canon(k)})
 if not rows: sys.exit("No sub-category table found: the export needs Sub-category and Assisted hours columns.")
-period_source = "file name" if period and parse_period(os.path.basename(a.export)) else ("export" if period else None)
-if a.period or a.last_days:   # the period the user gave (an A365 Business Analytics download has no dates in its name)
-    try:
-        if a.period: d0, d1 = (datetime.date.fromisoformat(x) for x in a.period)
-        else:
-            d1 = datetime.date.fromisoformat(a.ending) if a.ending else datetime.date.today()
-            d0 = d1 - datetime.timedelta(days=a.last_days - 1)
-    except ValueError: sys.exit("Dates must be YYYY-MM-DD.")
-    if d0 > d1 or a.last_days is not None and a.last_days < 1: sys.exit("The period must start on or before the day it ends.")
-    period, period_source = (d0.isoformat(), d1.isoformat()), "given"
-if not period and a.kpi_card is None and a.within is None: sys.exit("Could not read the reporting period. If the user gave it, pass --period YYYY-MM-DD YYYY-MM-DD, "
-                        "or --last-days 30 --ending YYYY-MM-DD for 'the last 30 days, ending today' (the A365 Business Analytics export). "
-                        "Otherwise ask which 30 days the export covers.")
+period_source = ("file name" if parse_period(os.path.basename(a.export)) else "export") if period else None
+try:
+    if a.period:   # dates the user mentioned in passing
+        d0, d1 = (datetime.date.fromisoformat(x) for x in a.period)
+        if d0 > d1: sys.exit("The period must start on or before the day it ends.")
+        period, period_source = (d0.isoformat(), d1.isoformat()), "given"
+    elif not period:   # never asked: the A365 prompt exports the last 30 days, ending the day it runs
+        d1 = datetime.date.fromisoformat(a.ending) if a.ending else datetime.date.today()
+        period, period_source = ((d1 - datetime.timedelta(days=29)).isoformat(), d1.isoformat()), "assumed"
+except ValueError: sys.exit("Dates must be YYYY-MM-DD.")
 NUMCOLS = ("Sessions", "Assisted hours (modeled)", "Billed cost attributed (USD)", "Distinct users")
 def clean(x):   # "$1,234.50" -> "1234.50"; None or "" -> ""; anything else unreadable -> None
     if x is None: return ""
@@ -107,13 +106,19 @@ if dropped:
     notes.append(f"{len(dropped)} row{'s' if len(dropped) != 1 else ''} left out because a number was missing or hidden: " + ", ".join(map(str, dropped[:5])) + ("…" if len(dropped) > 5 else ""))
 rows = kept
 if not rows: sys.exit("Every row has a missing or hidden number; export again with suppressed rows left out.")
-name = f"export_{period[0]}_to_{period[1]}.csv" if period else None   # follow-up calls without a period write no CSV
+name = "export.csv"
+follow_up = a.kpi_card is not None or a.within is not None   # a follow-up call prints its card and writes nothing
 hdr = ["Sessions", "Assisted hours (modeled)", "Billed cost attributed (USD)", "Distinct users", "Domain", "Category", "Sub-category"]
-with open(os.path.join(a.out, name or "export_follow_up.csv"), "w", newline="") as f:
-    w = csv.DictWriter(f, hdr); w.writeheader(); [w.writerow({h: r.get(h, "") for h in hdr}) for r in rows]
+if not follow_up:
+    with open(os.path.join(a.out, name), "w", newline="") as f:
+        w = csv.DictWriter(f, hdr); w.writeheader(); [w.writerow({h: r.get(h, "") for h in hdr}) for r in rows]
+    with open(os.path.join(a.out, "period.json"), "w") as f:
+        json.dump({"start": period[0], "end": period[1], "source": period_source}, f)
 num = lambda x: float(str(x).replace(",", "")) if x not in (None, "") else 0.0
-if totals and name:   # a follow-up call without a period leaves the main call's totals file alone
-    with open(os.path.join(a.out, "period_totals.csv"), "w", newline="") as f:
+tp = os.path.join(a.out, "period_totals.csv")
+if not follow_up and not totals and os.path.exists(tp): os.remove(tp)   # never reuse an earlier export's totals
+if totals and not follow_up:
+    with open(tp, "w", newline="") as f:
         w = csv.writer(f); w.writerow(["Industry", "Team size", "Distinct users represented", "Distinct sessions represented", "Modeled assisted hours", "Billed cost attributed (USD)", "Sub-category file"])
         w.writerow([a.industry, "", totals.get("users", ""), totals.get("sessions", ""), totals.get("hours", ""), totals.get("cost", ""), name])
 lib = {}
@@ -212,7 +217,7 @@ def kpi_card(rows):
         m = marks(1, len(rows) + 2)
         q = f"{m} Which KPI should {u['sub_category']} move?" if opts else f"{m} Which number does your team track for {u['sub_category']}?"
         qs.append({"header": f"KPI for {u['letter']}" if lettered else f"KPI {i + 1}", "question": q, "options": opts})
-    return qs
+    return qs   # no "other" option: the card's own text field takes a KPI the user names (Rule 52)
 
 if a.kpi_card is not None:
     STOP = {"and", "use", "the", "with", "only", "rows", "row", "pick"}
@@ -298,12 +303,12 @@ else:
         body.append(T(f"{len(allmain) - len(shown)} more use cases with lower cost are in the deck as extra capacity.", size="Small", isSubtle=True))
     pick_level, pick_card = "use_case", (use_case_card(shown, True) if len(shown) > 1 else [])
     pick_desc = "Tap them in a list, then confirm a KPI for each"
-body.append(T(f"Each use case has 3 KPIs to choose from. This export: {hours:,.0f} hrs of Cowork work, {money(cost)}.",
+body.append(T(f"Each use case has 3 KPIs to choose from, or name your own. This export: {hours:,.0f} hrs of Cowork work, {money(cost)}.",
               size="Small", isSubtle=True, spacing="Medium"))
 step1_card = {"type": "AdaptiveCard", "version": "1.6", "body": body}
 opts = [{"label": f"Yes, use {both}", "description": f"{names}, with the KPIs shown"}]
 if len(top) == 2 or len(main) == 1:
-    opts.append({"label": "Change a KPI", "description": f"Keep {both}; choose from 3 KPIs for each"})
+    opts.append({"label": "Change a KPI", "description": f"Keep {both}; pick another KPI or name your own"})
 if len(allmain) > 1:
     opts.append({"label": "Pick other use cases", "description": pick_desc})
 opts.append({"label": "Skip KPIs", "description": "Stay with assisted hours for now"})
