@@ -2,12 +2,9 @@
 
 Turn your group's Cowork usage into a PowerPoint business case that links assisted hours to the KPIs your leaders track.
 
-> [!NOTE]
-> An unofficial skill, shared as one way to build a Cowork business case. Adapt it to your needs.
-
 ## What is this?
 
-Cowork usage reports show assisted hours: modeled, human-equivalent hours of work that Cowork helped with, by use case. This skill takes the next step and works out what those hours could move, such as production orders sequenced a month or the days an alert waits for review.
+Cowork usage reports show assisted hours: modeled, human-equivalent hours of work that Cowork helped with, by use case. This skill takes the next step and works out what those hours could move, such as credit memos completed a month or the days an alert waits for review.
 
 It suggests a KPI for each use case from a library of about 3,000. **Keep the suggestion, pick another, or name your own.**
 
@@ -17,8 +14,8 @@ For each use case you choose, the deck follows one chain, built from the export 
 
 1. **Assisted hours and cost** for the use case, from the export.
 2. **Time back:** the share of those hours the team puts back into the same work (70% unless you set your own), never more than the team spends on that work.
-3. **KPI move:** that time back in the KPI's own unit: more items done, each done sooner, or more of a list covered. For example, 343 hours back at 45 minutes a production order could mean about 460 more orders sequenced a month.
-4. **What it can lead to:** the outcome the KPI feeds, such as on-time delivery. The deck names it without a number.
+3. **KPI move:** that time back in the KPI's own unit: more items done, each done sooner, or more of a list covered. For example, 222 hours back at 10 hours a credit memo could mean about 20 more credit memos a month.
+4. **What it can lead to:** the outcome the KPI feeds, such as sound lending growth. The deck names it without a number.
 
 The deck also shows break-even: how much time each user needs back a month to cover the cost.
 
@@ -59,19 +56,19 @@ Choose use cases and KPIs, answer about 6 quick questions, and get your deck. It
 
 <p align="center"><img src="media/cowork-business-case-flow.gif" alt="A Cowork session: attach the export, choose use cases and KPIs, answer the questions, get the deck" width="480"></p>
 
-No export yet? Attach a file from [examples](examples) instead. Each one is an invented group.
-
 ## What you get
 
-A PowerPoint deck: where your group used Cowork and what it cost, the chain from each chosen use case to its KPI, the KPI move at 50%, 70% and 100% of time back, break-even per user, a plan for the first 30 days, and the inputs behind every figure. Each figure is labelled with where it came from.
+A deck of about 14 slides in your OneDrive:
 
-## Changing the skill
+- **The case on a page:** each chosen use case linked to its KPI, the KPI's modeled move from today, and what Cowork cost.
+- **A slide for each KPI:** where it starts, where it could go at 50%, 70% and 100% of time back, and how the figure was reached. Other use cases show as extra capacity.
+- **The cost check:** the hours each user needs back a month to cover the cost, and how far the modeled hours could be overstated and still cover it.
+- **The plan and the workings:** a plan for the first 30 days, a Day 90 plan to measure each KPI in its own system, and every input behind the figures.
 
-The source is in [skill/cowork-business-case](skill/cowork-business-case): `SKILL.md` runs the session, `reference/` holds the rules, `data/` the KPI library and `scripts/` the code. After a change, bump the version in `SKILL.md`, `CHANGELOG.md` and this README's download line, then run:
+<p align="center"><img src="media/cowork-business-case-demo-deck.gif" alt="The 14-slide demo deck, one slide at a time" width="720"></p>
 
-```bash
-python3 skill/cowork-business-case/scripts/verify_skill.py
-python3 tools/build_dist.py
-```
+Download the [demo deck](examples/cowork-business-case-demo-data.pptx). It is built on demo data for an invented banking group.
 
-The first runs the skill's checks. The second rebuilds `cowork-business-case.zip` and checks Cowork's limit of `SKILL.md` plus 20 other files. GitHub runs both on every push.
+## How many credits
+
+Several internal runs have used between 700 and 1,800 credits each to build a business case.
