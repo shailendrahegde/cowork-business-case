@@ -1,0 +1,15 @@
+Sessions,Assisted hours (modeled),Billed cost attributed (USD),Distinct users,Domain,Category,Sub-category
+118,236.2587,201.976,20,"Banking, Insurance & Financial Services",Financial Crime & Fraud,KYC & Customer Due Diligence
+99,79.5768,151.6911,19,"Banking, Insurance & Financial Services",Retail & Commercial Banking,Relationship & Business Banking
+70,46.1839,85.929,13,Customer Service & Success,Customer Support Operations,Escalation & Complaint Handling
+69,103.1327,70.559,15,Sales & Business Development,Sales Operations,CRM & Sales Data Management
+64,316.6271,657.4803,16,"Banking, Insurance & Financial Services",Lending & Credit,Credit Analysis & Approval
+54,68.1989,100.8406,11,"Banking, Insurance & Financial Services",Retail & Commercial Banking,Loan & Mortgage Origination
+52,85.3533,79.6902,11,"Banking, Insurance & Financial Services",Financial Crime & Fraud,AML & Transaction Monitoring
+37,0.0,62.2059,15,Other,Other,Other
+35,72.1774,141.5728,13,"Legal, Risk & Compliance",Regulatory Compliance,Regulatory Change Management
+34,78.8044,113.427,10,"Banking, Insurance & Financial Services",Financial Crime & Fraud,Financial Crime Investigations
+26,56.2313,185.1931,7,"Banking, Insurance & Financial Services",Risk & Regulatory Compliance,Regulatory Reporting
+24,49.9944,126.6534,8,Finance & Accounting,Financial Planning & Analysis,Variance & Performance Analysis
+18,29.4834,40.8805,7,"Banking, Insurance & Financial Services",Risk & Regulatory Compliance,Conduct & Consumer Protection
+13,28.1321,132.086,5,"Data, Analytics & AI",Business Intelligence & Reporting,Dashboards & Visualization

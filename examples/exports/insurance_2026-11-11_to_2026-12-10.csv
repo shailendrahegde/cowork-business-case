@@ -1,0 +1,10 @@
+Sessions,Assisted hours (modeled),Billed cost attributed (USD),Distinct users,Domain,Category,Sub-category
+77,124.1209,108.9002,14,"Banking, Insurance & Financial Services",Insurance Distribution & Claims,P&C Claims Management
+65,41.9187,51.0822,13,"Banking, Insurance & Financial Services",Insurance Distribution & Claims,Policy Administration & Servicing
+52,41.2846,56.408,8,"Banking, Insurance & Financial Services",Insurance Distribution & Claims,Broker & Agent Management
+44,98.2548,86.1324,11,"Banking, Insurance & Financial Services",Insurance Underwriting & Actuarial,Property & Casualty Underwriting
+24,99.4154,117.5199,7,Customer Service & Success,Customer Experience,Voice of the Customer
+23,44.3184,94.1134,7,"Banking, Insurance & Financial Services",Insurance Distribution & Claims,Claims Fraud & Subrogation
+23,103.5194,329.3447,6,"Banking, Insurance & Financial Services",Insurance Underwriting & Actuarial,Actuarial & Pricing
+16,0.0,18.4303,7,Other,Other,Other
+9,41.9141,105.6412,5,"Legal, Risk & Compliance",Regulatory Compliance,Compliance Monitoring & Reporting

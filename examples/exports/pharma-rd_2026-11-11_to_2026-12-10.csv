@@ -1,0 +1,11 @@
+Sessions,Assisted hours (modeled),Billed cost attributed (USD),Distinct users,Domain,Category,Sub-category
+199,519.4062,520.686,30,Healthcare & Life Sciences,Life Sciences & Clinical Research,Clinical Trials
+68,209.4675,185.4304,28,Healthcare & Life Sciences,Life Sciences & Clinical Research,Medical Affairs
+68,222.5504,135.1573,12,Healthcare & Life Sciences,Life Sciences & Clinical Research,Regulatory Affairs
+76,200.9219,120.1009,19,"Science, Engineering & R&D",Research Design & Methodology,Literature Review & Synthesis
+39,106.8421,98.9742,12,Healthcare & Life Sciences,Pharmaceutical Commercial & Manufacturing,Market Access & Pricing
+52,168.8915,94.8004,23,"Science, Engineering & R&D",Analysis & Scientific Reporting,Technical & Scientific Reporting
+35,93.1369,59.534,27,Healthcare & Life Sciences,Life Sciences & Clinical Research,Pharmacovigilance
+27,72.7773,46.3829,9,Healthcare & Life Sciences,Pharmaceutical Commercial & Manufacturing,Drug Discovery & Development
+27,58.6519,42.6995,18,Healthcare & Life Sciences,Pharmaceutical Commercial & Manufacturing,GMP Manufacturing & Quality
+24,0,27.1925,12,Other,Other,Other

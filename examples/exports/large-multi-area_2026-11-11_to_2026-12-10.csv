@@ -1,0 +1,125 @@
+Sessions,Assisted hours (modeled),Billed cost attributed (USD),Distinct users,Domain,Category,Sub-category
+118,236.2587,201.976,20,"Banking, Insurance & Financial Services",Financial Crime & Fraud,KYC & Customer Due Diligence
+99,79.5768,151.6911,19,"Banking, Insurance & Financial Services",Retail & Commercial Banking,Relationship & Business Banking
+70,46.1839,85.929,13,Customer Service & Success,Customer Support Operations,Escalation & Complaint Handling
+69,103.1327,70.559,15,Sales & Business Development,Sales Operations,CRM & Sales Data Management
+64,316.6271,657.4803,16,"Banking, Insurance & Financial Services",Lending & Credit,Credit Analysis & Approval
+54,68.1989,100.8406,11,"Banking, Insurance & Financial Services",Retail & Commercial Banking,Loan & Mortgage Origination
+52,85.3533,79.6902,11,"Banking, Insurance & Financial Services",Financial Crime & Fraud,AML & Transaction Monitoring
+37,0.0,62.2059,15,Other,Other,Other
+35,72.1774,141.5728,13,"Legal, Risk & Compliance",Regulatory Compliance,Regulatory Change Management
+34,78.8044,113.427,10,"Banking, Insurance & Financial Services",Financial Crime & Fraud,Financial Crime Investigations
+26,56.2313,185.1931,7,"Banking, Insurance & Financial Services",Risk & Regulatory Compliance,Regulatory Reporting
+24,49.9944,126.6534,8,Finance & Accounting,Financial Planning & Analysis,Variance & Performance Analysis
+18,29.4834,40.8805,7,"Banking, Insurance & Financial Services",Risk & Regulatory Compliance,Conduct & Consumer Protection
+13,28.1321,132.086,5,"Data, Analytics & AI",Business Intelligence & Reporting,Dashboards & Visualization
+487,195.5691,190.5007,47,Customer Service & Success,Customer Support Operations,Case & Ticket Management
+130,56.0581,98.9541,25,Customer Service & Success,Customer Support Operations,Omnichannel Support
+79,51.6178,58.4611,18,Customer Service & Success,Field & Technical Service,Technical Support & Troubleshooting
+57,150.6912,228.3665,13,Customer Service & Success,Customer Support Operations,Knowledge Base & Self-Service
+34,139.4789,180.4587,10,Customer Service & Success,Customer Experience,Voice of the Customer
+33,27.151,49.7025,7,Customer Service & Success,Field & Technical Service,Warranty & Returns
+25,27.2764,34.1137,7,Customer Service & Success,Customer Experience,Service Recovery
+24,70.281,108.678,7,Customer Service & Success,Customer Experience,"CSAT, NPS & Feedback"
+14,41.3006,157.4234,5,Customer Service & Success,Customer Success,Churn Analysis & Prevention
+77,124.1209,108.9002,14,"Banking, Insurance & Financial Services",Insurance Distribution & Claims,P&C Claims Management
+65,41.9187,51.0822,13,"Banking, Insurance & Financial Services",Insurance Distribution & Claims,Policy Administration & Servicing
+52,41.2846,56.408,8,"Banking, Insurance & Financial Services",Insurance Distribution & Claims,Broker & Agent Management
+44,98.2548,86.1324,11,"Banking, Insurance & Financial Services",Insurance Underwriting & Actuarial,Property & Casualty Underwriting
+23,44.3184,94.1134,7,"Banking, Insurance & Financial Services",Insurance Distribution & Claims,Claims Fraud & Subrogation
+23,103.5194,329.3447,6,"Banking, Insurance & Financial Services",Insurance Underwriting & Actuarial,Actuarial & Pricing
+9,41.9141,105.6412,5,"Legal, Risk & Compliance",Regulatory Compliance,Compliance Monitoring & Reporting
+93,118.3059,241.7216,11,Marketing & Brand,Content & Campaign Marketing,Editorial & Content Production
+33,60.8329,147.2979,7,Marketing & Brand,Product & Field Marketing,Competitive & Market Intelligence
+30,16.3325,28.0556,6,Marketing & Brand,Digital & Growth Marketing,Social Media Marketing
+19,26.2342,35.5753,5,Marketing & Brand,Digital & Growth Marketing,Search Engine Marketing & SEO
+18,25.0782,77.054,6,Marketing & Brand,Marketing Analytics,Campaign Performance & ROI
+17,38.9565,56.6637,5,Marketing & Brand,Marketing Analytics,Customer & Audience Insights
+147,102.3438,158.6247,26,Sales & Business Development,Lead & Opportunity Management,Prospecting & Outreach
+84,63.5011,77.6993,16,Sales & Business Development,Lead & Opportunity Management,Lead Generation & Qualification
+69,84.7921,143.352,17,Sales & Business Development,Lead & Opportunity Management,Pipeline & Opportunity Management
+59,101.1095,190.5259,19,Sales & Business Development,Account & Relationship Management,Account Planning & Growth
+42,74.2581,207.4028,9,Sales & Business Development,Sales Operations,Sales Forecasting
+34,40.343,82.189,10,Sales & Business Development,Account & Relationship Management,Cross-Sell & Upsell
+22,42.1425,61.5868,9,Sales & Business Development,Lead & Opportunity Management,Deal Negotiation & Closing
+22,20.2712,109.6168,6,Sales & Business Development,Sales Strategy & Planning,Pricing & Deal Strategy
+22,47.9814,85.7388,6,"Legal, Risk & Compliance",Legal Counsel & Contracts,Commercial Contracts
+15,48.5287,128.3917,7,Marketing & Brand,Product & Field Marketing,Sales Enablement Content
+15,16.2466,58.4942,7,Customer Service & Success,Customer Success,Adoption & Engagement
+71,166.4069,142.2425,23,Manufacturing & Production,Quality Control & Inspection,Quality Control & Testing
+38,66.3967,79.8346,20,"Science, Engineering & R&D",Materials & Process Engineering,Manufacturing Safety
+53,77.6039,79.3703,16,"Science, Engineering & R&D",Materials & Process Engineering,Process Engineering
+31,44.2496,68.1745,14,"Science, Engineering & R&D",Materials & Process Engineering,Industrialization & Scale-Up
+33,39.4012,64.3721,18,"Agriculture, Environment & Natural Resources",Environmental Management,Waste & Pollution Management
+28,59.5695,60.0035,9,"Science, Engineering & R&D",Experimentation & Lab Work,Laboratory Experimentation
+35,51.3721,57.8666,14,"Energy, Utilities & Resources",Energy Transition & Compliance,Environmental & Safety Compliance
+18,34.4495,38.0696,17,Operations & Supply Chain,Supply Chain Planning,Supply & Inventory Planning
+11,25.4422,20.981,7,Manufacturing & Production,Manufacturing Operations,Process Manufacturing
+18,1.1959,48.6611,4,Finance & Accounting,Accounting & Financial Reporting,Management Reporting
+13,0.9509,39.1843,3,Finance & Accounting,Financial Planning & Analysis,Budgeting & Forecasting
+10,0.5385,37.4878,3,Finance & Accounting,Accounting & Financial Reporting,General Ledger & Close
+79,86.6881,126.6209,15,Human Resources & People,Talent Acquisition & Onboarding,Interviewing & Selection
+59,58.913,96.7073,15,Human Resources & People,Workforce Planning & HR Operations,HR Policy & Compliance
+58,58.0076,95.8811,20,Human Resources & People,Employee Relations & Experience,Employee Relations & Grievances
+56,67.6619,78.488,22,Human Resources & People,Talent Acquisition & Onboarding,Sourcing & Recruiting
+32,61.6113,56.9657,13,"Meeting, Productivity & Assistant Interaction",Meeting Preparation & Recap,Meeting Preparation
+40,43.7739,53.2854,11,Human Resources & People,Performance & Talent Management,Performance Improvement
+23,26.8985,41.1076,18,Human Resources & People,Learning & Development,Curriculum & Program Design
+20,29.291,34.8689,8,Human Resources & People,Compensation & Benefits,Salary Benchmarking & Reviews
+19,22.1227,34.4161,17,Human Resources & People,Workforce Planning & HR Operations,Workforce Planning & Analytics
+21,38.4553,28.0895,10,Human Resources & People,Talent Acquisition & Onboarding,Onboarding & Orientation
+60,216.2776,168.471,18,"Banking, Insurance & Financial Services",Capital Markets & Investment Banking,Debt Capital Markets
+62,176.3798,147.1002,19,"Strategy, Planning & Governance","Mergers, Acquisitions & Partnerships",Due Diligence & Valuation
+57,150.0903,122.0786,14,Professional & Consulting Services,Practice & Business Development,Pursuit & Proposal Management
+45,175.5286,107.8086,15,"Banking, Insurance & Financial Services",Capital Markets & Investment Banking,Equity Capital Markets
+33,144.63,95.3965,13,Corporate Communications & Content,Stakeholder & Investor Relations,Investor Relations
+31,136.1521,82.6183,16,"Banking, Insurance & Financial Services",Capital Markets & Investment Banking,M&A Advisory
+40,174.9079,75.3518,13,"Strategy, Planning & Governance","Mergers, Acquisitions & Partnerships",M&A Strategy & Target Screening
+12,37.974,33.5745,6,"Banking, Insurance & Financial Services",Capital Markets & Investment Banking,Research & Structuring
+204,177.4626,363.398,33,Information Technology & Infrastructure,IT Service Management,Service Desk & End-User Support
+108,103.3446,171.7969,37,Information Technology & Infrastructure,IT Service Management,Incident & Problem Management
+81,80.8024,105.3417,38,Information Technology & Infrastructure,IT Service Management,Change & Release Management
+55,73.9486,97.771,17,Information Technology & Infrastructure,Cloud & Infrastructure,Cloud Strategy & Migration
+58,103.3411,91.8828,24,Corporate Communications & Content,Content & Editorial,Documentation & Knowledge Content
+39,30.0695,54.0381,31,Information Technology & Infrastructure,Cybersecurity & Identity,Vulnerability & Patch Management
+28,20.3258,45.9574,21,Information Technology & Infrastructure,Cybersecurity & Identity,Identity & Access Management
+19,26.1385,34.0603,11,Information Technology & Infrastructure,IT Strategy & Governance,Enterprise Architecture
+18,12.9159,19.027,12,Information Technology & Infrastructure,Monitoring & Reliability,Observability & Monitoring
+65,167.4753,119.1257,13,"Legal, Risk & Compliance",Legal Counsel & Contracts,Corporate & Transactional Law
+16,38.4264,45.1074,4,"Legal, Risk & Compliance",Legal Counsel & Contracts,Litigation & Dispute Resolution
+331,489.9112,527.0987,58,Manufacturing & Production,Production Planning & Scheduling,Production Planning
+185,197.5138,171.434,34,Manufacturing & Production,Quality & Continuous Improvement,Root Cause & CAPA
+108,215.7817,165.2826,32,Manufacturing & Production,Maintenance & Reliability,Preventive & Predictive Maintenance
+96,155.0213,155.9408,25,Operations & Supply Chain,Supply Chain & Procurement for Manufacturing,Supplier Quality Management
+90,167.1914,151.8554,27,Manufacturing & Production,Quality Control & Inspection,Statistical Process Control
+95,101.9619,147.7334,22,Manufacturing & Production,Product Lifecycle & Engineering,Engineering Change Management
+94,122.7751,120.5995,26,"Data, Analytics & AI",Business Intelligence & Reporting,Operational & Financial Reporting
+54,87.6307,80.5455,14,Manufacturing & Production,Smart Manufacturing & Industry 4.0,OEE Optimization
+29,41.9706,51.2329,26,Manufacturing & Production,Quality Control & Inspection,Defect & Nonconformance Management
+19,28.7939,29.548,14,Manufacturing & Production,Manufacturing Operations,Shop Floor Control
+42,75.0953,102.7366,18,"Strategy, Planning & Governance",Corporate & Business Strategy,Corporate & Business Unit Strategy
+40,90.5088,86.8497,13,"Strategy, Planning & Governance",Program & Project Management,PMO & Governance
+17,18.0463,43.1481,11,Corporate Communications & Content,Internal Communications,Employee & Executive Communications
+25,46.9613,37.4701,9,"Strategy, Planning & Governance",Corporate & Business Strategy,Competitive Strategy & Positioning
+14,17.4093,34.8886,11,"Data, Analytics & AI",Enterprise Reporting & Dashboards,Executive Reporting
+14,29.6312,33.0033,4,"Meeting, Productivity & Assistant Interaction",Meeting Preparation & Recap,Meeting Catch-Up & Recap
+27,38.5918,32.8426,10,"Meeting, Productivity & Assistant Interaction",Personal Productivity & Day Management,Daily Briefing & Overview
+11,27.2547,14.9344,10,"Legal, Risk & Compliance",Corporate Governance,Board & Committee Management
+10,15.8804,12.2845,4,"Strategy, Planning & Governance",Transformation & Change,Organizational Change Management
+199,519.4062,520.686,30,Healthcare & Life Sciences,Life Sciences & Clinical Research,Clinical Trials
+68,209.4675,185.4304,28,Healthcare & Life Sciences,Life Sciences & Clinical Research,Medical Affairs
+68,222.5504,135.1573,12,Healthcare & Life Sciences,Life Sciences & Clinical Research,Regulatory Affairs
+76,200.9219,120.1009,19,"Science, Engineering & R&D",Research Design & Methodology,Literature Review & Synthesis
+39,106.8421,98.9742,12,Healthcare & Life Sciences,Pharmaceutical Commercial & Manufacturing,Market Access & Pricing
+52,168.8915,94.8004,23,"Science, Engineering & R&D",Analysis & Scientific Reporting,Technical & Scientific Reporting
+35,93.1369,59.534,27,Healthcare & Life Sciences,Life Sciences & Clinical Research,Pharmacovigilance
+27,72.7773,46.3829,9,Healthcare & Life Sciences,Pharmaceutical Commercial & Manufacturing,Drug Discovery & Development
+27,58.6519,42.6995,18,Healthcare & Life Sciences,Pharmaceutical Commercial & Manufacturing,GMP Manufacturing & Quality
+138,221.3807,207.4028,20,Procurement & Vendor Management,Sourcing & Category Management,Strategic Sourcing
+67,143.4567,96.8259,13,Procurement & Vendor Management,Contracts & Negotiation,RFx & Tender Management
+56,141.7454,93.122,12,Procurement & Vendor Management,Contracts & Negotiation,Contract Negotiation
+42,91.5402,80.0869,13,Procurement & Vendor Management,Supplier Relationship & Risk,Supplier Performance Management
+39,45.2833,65.1767,10,Procurement & Vendor Management,Purchasing & Requisitions,Purchase Order Management
+43,64.58,58.1992,12,Procurement & Vendor Management,Sourcing & Category Management,Category Strategy & Spend Analysis
+17,23.7833,29.7504,14,Procurement & Vendor Management,Supplier Relationship & Risk,Supplier Risk & Compliance
+28,55.0037,28.0612,10,Procurement & Vendor Management,Supplier Relationship & Risk,Vendor Onboarding & Master Data

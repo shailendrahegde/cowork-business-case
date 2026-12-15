@@ -1,0 +1,107 @@
+{
+ "industry": "HR",
+ "session_date": "2026-12-14",
+ "labor_rate": 100,
+ "labor_rate_source": "answer",
+ "recapture": 0.5,
+ "recapture_source": "answer",
+ "path": "kpi",
+ "priorities": [
+  {
+   "sub_category": "Interviewing & Selection",
+   "kpi": {
+    "rank": 3,
+    "answer": "Days from interview to decision"
+   },
+   "time_share": {
+    "answer": "Half a day or less a week",
+    "value": 0.1
+   },
+   "slots": {
+    "cycle": {
+     "answer": "7 to 14 days",
+     "value": 10
+    }
+   },
+   "words": {
+    "label": "Interviewing",
+    "short": "interviewing",
+    "use": "interviewing and selection",
+    "kpi": "days from final interview to hiring decision",
+    "objective": "better finalist choices",
+    "work": "interviewing and selection",
+    "work_short": "interviewing",
+    "item": "finalist",
+    "items": "finalists",
+    "queue": "Finalists waiting for a decision",
+    "goes_to": "finalists waiting"
+   }
+  },
+  {
+   "sub_category": "Sourcing & Recruiting",
+   "kpi": {
+    "rank": 2,
+    "answer": "Candidate screens held"
+   },
+   "time_share": {
+    "answer": "Half a day or less a week",
+    "value": 0.1
+   },
+   "slots": {
+    "volume": {
+     "answer": "3 to 5 a week",
+     "value": 4,
+     "unit": "count per week",
+     "per": "person"
+    }
+   },
+   "headline": "level",
+   "words": {
+    "label": "Sourcing",
+    "short": "sourcing",
+    "use": "sourcing and recruiting",
+    "kpi": "candidate screens held",
+    "objective": "filling hard roles",
+    "work": "sourcing and recruiting",
+    "work_short": "sourcing",
+    "item": "candidate screen",
+    "items": "candidate screens",
+    "kpi_items": "candidate screens",
+    "summary": "candidate screens",
+    "count_label": "candidate screens",
+    "queue": "Open roles short of candidates",
+    "goes_to": "open roles short of candidates"
+   }
+  },
+  {
+   "sub_category": "Employee Relations & Grievances",
+   "kpi": {
+    "rank": 3,
+    "answer": "Days to resolve a grievance"
+   },
+   "time_share": {
+    "answer": "About a day a week",
+    "value": 0.2
+   },
+   "slots": {
+    "cycle": {
+     "answer": "30 to 60 days",
+     "value": 45
+    }
+   },
+   "words": {
+    "label": "Employee relations",
+    "short": "employee relations",
+    "use": "employee relations",
+    "kpi": "days to resolve a grievance",
+    "objective": "fewer repeat issues",
+    "work": "employee relations",
+    "work_short": "employee relations",
+    "item": "grievance",
+    "items": "grievances",
+    "queue": "Open grievances",
+    "goes_to": "open grievances"
+   }
+  }
+ ]
+}

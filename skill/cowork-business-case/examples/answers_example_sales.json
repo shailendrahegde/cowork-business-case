@@ -1,0 +1,94 @@
+{
+ "industry": "sales",
+ "period": {
+  "start": "2026-11-11",
+  "end": "2026-12-10"
+ },
+ "session_date": "2026-12-11",
+ "labor_rate": 75,
+ "labor_rate_source": "answer",
+ "recapture": 0.7,
+ "recapture_source": "default",
+ "path": "kpi",
+ "priorities": [
+  {
+   "sub_category": "Account Planning & Growth",
+   "kpi": {
+    "rank": 1,
+    "answer": "Top account strategy sessions held"
+   },
+   "time_share": {
+    "answer": "Under half a day a week",
+    "value": 0.05
+   },
+   "slots": {
+    "waiting": {
+     "answer": "10 to 25 top accounts",
+     "value": 18,
+     "unit": "count"
+    },
+    "volume": {
+     "answer": "20 to 50 a month",
+     "value": 35,
+     "unit": "strategy sessions per month"
+    },
+    "effort": {
+     "answer": "2 to 4 hours",
+     "value": 3,
+     "unit": "hours"
+    }
+   },
+   "headline": "level",
+   "words": {
+    "label": "Accounts",
+    "short": "account planning",
+    "use": "account planning",
+    "kpi": "strategy sessions with top accounts",
+    "cover": "strategy sessions with top accounts",
+    "objective": "growing top accounts",
+    "queue": "Top accounts with no session this year",
+    "work": "account planning",
+    "work_short": "account planning",
+    "item": "strategy session",
+    "items": "strategy sessions",
+    "kpi_items": "strategy sessions",
+    "summary": "strategy sessions",
+    "count_label": "strategy sessions",
+    "waiting_word": "due a session",
+    "goes_to": "top accounts due a session"
+   }
+  },
+  {
+   "sub_category": "Pipeline & Opportunity Management",
+   "kpi": {
+    "rank": 3,
+    "answer": "Open opportunities with dated next step"
+   },
+   "time_share": {
+    "answer": "Under half a day a week",
+    "value": 0.05
+   },
+   "slots": {
+    "rate": {
+     "answer": "25 to 50%",
+     "value": 35,
+     "unit": "%"
+    }
+   },
+   "words": {
+    "label": "Pipeline",
+    "short": "pipeline",
+    "use": "pipeline management",
+    "kpi": "open opportunities with a dated next step",
+    "cover": "pipeline with dated next steps",
+    "objective": "a pipeline managers can trust",
+    "queue": "Open opportunities with no dated next step",
+    "work": "pipeline management",
+    "work_short": "pipeline",
+    "item": "opportunity",
+    "items": "opportunities",
+    "goes_to": "updating stale opportunities"
+   }
+  }
+ ]
+}
