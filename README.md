@@ -71,4 +71,4 @@ Download the [demo deck](examples/cowork-business-case-demo-data.pptx). It is bu
 
 ## How many credits
 
-Several internal runs have used between 700 and 1,800 credits each to build a business case.
+Most runs have clocked between 300 and 800 credits each to build a business case.
