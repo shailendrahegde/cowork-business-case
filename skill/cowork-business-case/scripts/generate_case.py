@@ -155,6 +155,7 @@ if not per.get("end"): per = {"end": A.get("session_date") or datetime.date.toda
 D1 = datetime.date.fromisoformat(per["end"])
 D0 = datetime.date.fromisoformat(per["start"]) if per.get("start") else D1 - datetime.timedelta(days=29)
 PERIOD_SRC = per.get("source") or "answers"
+PULLED = per.get("pulled")   # second path: the date the table was pulled from A365 Analytics
 DSESS = datetime.date.fromisoformat(A.get("session_date") or D1.isoformat())
 DAYS = (D1 - D0).days + 1
 def dfmt(d, year=True): return f"{reg(d.day)} {d.strftime('%b')}" + (f" {reg(d.year)}" if year else "")
@@ -1434,6 +1435,10 @@ nl = ["Label definitions: Billed = cost from the usage export. Assisted = modele
       f"Totals: {usd2(TOT_C)} billed, {n1(TOT_H)} assisted hours, {n0(TOT_S)} sessions, {USERS}, {PERIOD_TO}. Cowork users: {USERS_SRC}. Sub-category rows show {usd2(ROWCOST)}; the remaining {usd2(max(TOT_C - ROWCOST, 0))} is withheld or overlapping."]
 if PERIOD_SRC == "assumed":
     nl.append(f"Period: the export carries no dates, so it is read as the {DAYS} days to {dfmt(D1)}, the window the A365 Business Analytics prompt asks for.")
+elif PERIOD_SRC == "a365 pull":
+    nl.append("Source: the usage table was pulled from A365 Analytics through its Cowork plugin (preview)"
+              + (f" on {dfmt(datetime.date.fromisoformat(PULLED))}" if PULLED else "")
+              + f", in the columns the A365 export gives, for {PERIOD_TO}.")
 if TOTALS_NOTE: nl.append(TOTALS_NOTE)
 else: nl.append("Totals source: " + ("the answers file" if "answers" in (src_s, src_u, src_h, src_c) else "the period totals file for this export") + ".")
 if PATH == "kpi":

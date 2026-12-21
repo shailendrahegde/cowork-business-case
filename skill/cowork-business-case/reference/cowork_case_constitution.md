@@ -12,6 +12,7 @@ The test for every line: would a skeptical finance partner accept it without ask
 **Throughout: orient the user.** The person running the tool may be new to tying Cowork use to business results. `cowork_session_intro.md` holds what the tool says and when: an opening message before anything else, the case's own figures after the export is read, a one-line link from use case to objective at KPI choice, a one-line link from KPI to objective before each KPI's questions, and a recap of the chain before the build. Every one of these is a version of the master paragraph in that file, and none of them adds a question.
 
 **Step 0. Read the export.**
+- The export is the main path. Where the A365 Analytics plugin is on, the user may ask to pull the same table straight from A365 instead (SKILL.md, Step 1, second path). It is read exactly like the export, and the deck's notes say it was pulled and when. A field that does not come back, or cost in credits only, sends the user back to the export; nothing is filled in.
 - The period is never asked. The A365 Business Analytics prompt exports the last 30 days, ending the day it runs, so the period is the 30 days ending today unless the file name holds dates or the user mentions some in passing. A default period is marked "assumed" in the deck's notes.
 - Validate the totals, suppressed rows and the "Other" bucket.
 - Map each sub-category to the KPI library: lever, KPIs, direction and system of record.
@@ -591,7 +592,7 @@ When the user types a KPI that is not in the library:
 2. Write the slot questions for that lens using the templates in section 1 and the rules in section 2.
 3. Use the closest library row in the same sub-category or category as a reference for units and ranges, and say so in the notes.
 4. Label the inputs slide and the notes: "question written for this session; not from the library".
-5. Save the generated row in the same format so a reviewer can add it to the library.
+5. At delivery, offer to suggest it for the shared library ("Suggest a better KPI for the library" in SKILL.md). The suggestion reuses the KPI and its questions, with answer ranges copied from the library; the user's answers never go in.
 
 ### 4. Defaults when the answer is "Don't know"
 

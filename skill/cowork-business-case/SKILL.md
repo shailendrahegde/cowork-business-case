@@ -2,21 +2,23 @@
 name: cowork-business-case
 description: >
   Builds a defensible PowerPoint business case for a team's Copilot Cowork spend from a Cowork usage
-  export. Asks for the export, orients the user to the idea (use case → time back → KPI → what it can lead to),
+  export (or the same table pulled from A365 Analytics when its plugin is on). Asks for the export, orients the user to the idea (use case → time back → KPI → what it can lead to),
   asks a short set of questions adapted to the team, then builds the deck with every number traced to
   the export or the user's answers.
   Use when the user asks to "build a Cowork business case", "justify our Cowork spend", "Cowork
   business value", "Cowork ROI deck", "what is Cowork worth to my team", or a CoE wants a value case
-  for Cowork credits or funding.
+  for Cowork credits or funding. Also use when someone knows a better KPI for a use case than the
+  library's ("I have a better KPI for…", "suggest a KPI for the library"): it prepares the KPI as a
+  suggestion for the shared library, which the repo owner reviews on GitHub.
   Do NOT use for a personal Cowork impact report, a general deck with no usage export behind it, or
   usage reports for other tools such as GitHub Copilot.
 metadata:
-  version: "0.15"
+  version: "0.18"
 ---
 
 # Cowork business case
 
-Version 0.15 (15 Dec 2026). See CHANGELOG.md.
+Version 0.18 (21 Dec 2026). See CHANGELOG.md.
 
 The user brings a Cowork usage export. You orient them, ask a few questions about how the work runs
 today, and build a deck that links what the team used Cowork for to leading KPIs the owner can watch
@@ -30,15 +32,21 @@ question and slide.
 | `reference/generator_answers_schema.md` | The answers file the generator reads, and its outputs |
 | `scripts/verify_skill.py` | Run after any change: checks the session text and two example decks against Rules 35 and 45 (prints PASS/FAIL) |
 | `data/cowork_kpi_question_library.csv` | Three leading KPIs per sub-category with question wording, ranges and defaults (a guide, not a script) |
+| `scripts/suggest_kpi.py` | A better KPI for the library: finds the use case, drafts and checks the suggestion's lines, writes them to a file and the GitHub link |
 
 Scripts are in `scripts/`; run them from this skill's folder. Copy the skill folder into `working/`
 first if it is read-only.
 
 ## Step 1. Ask for the export
 
-When the skill starts, check for an attached usage export (`.xlsx` or `.csv`) in the message or in
-`input/`. If there is none, ask for it in one short message and stop. The message is its own turn,
-so it stays on screen: it sets expectations first (Rule 48), then asks for the file:
+If the user wants to suggest a KPI for the library rather than build a case, go to "Suggest a better
+KPI for the library" below; it needs no export.
+
+The export is the main path. When the skill starts, check for an attached usage export (`.xlsx` or
+`.csv`) in the message or in `input/`. If there is one, go to Step 2 and never pull. If there is none
+and the user asked to pull the data from A365, follow the second path below. Otherwise ask for the
+export in one short message and stop. The message is its own turn, so it stays on screen: it sets
+expectations first (Rule 48), then asks for the file:
 
 > I'll build a business case deck that links what your team used Cowork for to KPIs leaders track.
 > It takes about 8 minutes in 3 steps: choose use cases and KPIs, answer about 6 quick questions,
@@ -62,7 +70,38 @@ so it stays on screen: it sets expectations first (Rule 48), then asks for the f
 > Sort by Sessions from highest to lowest. Return only the CSV download link.
 > ```
 
-Do not ask anything else until the export is attached.
+Before sending it, look for the A365 Analytics plugin's tools: `tool_search_tool` with
+`run_query|get_team_composition|list_attributes`. Only if they come back, end the message with:
+
+> Or reply **pull it** and I'll get the same table from A365 Analytics directly (preview).
+
+Do not ask anything else until the export is attached or the user says to pull it.
+
+### Second path: pull the table from A365 Analytics (preview)
+
+Only when no export is attached and the user asks for it. It gets the table the export prompt asks
+for and hands it to Step 2, so the rest of the session is the same.
+1. Look for the plugin's tools as above. If none come back, say in one line that the A365 Analytics
+   plugin isn't on in this Cowork, so the export is needed, then send the Step 1 message without the
+   pull line. Stop.
+2. `whoami`, then `get_team_composition`: the group in scope, the last date with data and the minimum
+   group size. If the user can act for more than one group, ask which one in one card.
+3. `learn_vic_payload_structure` once, then `list_datasets` and `list_attributes` on the Cowork
+   dataset. Find the fields for the seven export columns: Domain, Category, Sub-category, Sessions,
+   Assisted hours (modeled), Billed cost attributed (USD), Distinct users. Use `describe_attribute`
+   when a name is unclear. Cost must be in US dollars: credits are a separate unit and are never
+   converted.
+4. `run_query` once: the last 30 days the data covers, ending on its last date, grouped by Domain,
+   Category and Sub-category, with the four measures. No charts or widgets: only the table.
+5. Save the result exactly as returned to `working/case/a365_pull.json` and run Step 2 on it, with the
+   query's dates and today's date:
+   `python3 scripts/prepare_export.py working/case/a365_pull.json --out working/case --period <start> <end> --pulled <the user's local date>`.
+   It writes the same `export.csv` the CSV gives and marks the source, so the deck's notes say the
+   table was pulled from A365 Analytics, and when. If it cannot place a field it names it; pass
+   `--map "<column>=<field>"` only when `describe_attribute` shows that field is the column.
+
+If a field is missing, the cost comes back only in credits, a call is refused or the script stops,
+say so in one plain line and send the Step 1 message for the export. Never fill a gap with a guess.
 
 ## Step 2. Read it, then show the choices (required before any question)
 
@@ -142,7 +181,7 @@ option description. "Don't know" is always a quiet option. Aim for about 6 taps 
      wording; a lagging outcome stays as the outcome and one of its leading activities is modeled
      (Rule 37); its questions are written for this session and labelled so. Pass it to the generator
      as a typed KPI (`generator_answers_schema.md`). Never add an option for it: the card's text field
-     already takes it.
+     already takes it. At delivery, offer to suggest it for the library (Step 6).
 2. **Step 2 of 3, a few quick questions.** One card per chosen use case, in the order chosen, each
    question starting with that use case's label from `progress` ("■■□□ Production Planning:"; the
    label names the use case, so the question can say "this work"). For each KPI: time on the work, then the library's slot questions, adapted (Part 8 of
@@ -206,13 +245,64 @@ Only after the deck check passes, reply in a few lines, starting "Your deck is r
 - the deck as its `[file_N]` handle;
 - the KPI moves at the chosen share of freed time;
 - the break-even hours per user a month;
-- any input that was assumed.
+- any input that was assumed;
+- only if the user named their own KPI: "If {KPI} fits {use case} better than the library's three, reply
+  **suggest it** and I'll prepare it for the shared library: a few quick questions, and nothing from
+  your export or answers goes in."
 
 Say that results are modeled until each owner reads them in their own system, by Day 90. Do not
 recommend funding or ask for approval: the deck carries no asks.
 
+## Suggest a better KPI for the library
+
+When someone knows a KPI that fits a use case better than the library's three, help them suggest it.
+A suggestion is a few plain lines: the use case, the KPI, the KPI it replaces, whether it is better
+going up or down, how it is counted, what one item is, its follow-up questions and why it fits better.
+Nothing from an export, the answers or anyone's name goes in. The same lines can be written by hand
+from the README's Contributing section. They reach the library as a GitHub issue the repo owner
+reviews; once added, the skill offers the KPI to every team with that use case. Start when the user
+asks ("I have a better KPI for…", "suggest a KPI for the library") or replies **suggest it** after a
+case built on their own KPI. No export is needed. Write the files in `working/kpi/`.
+
+1. **Find the use case.** `python3 scripts/suggest_kpi.py find "<the use case>" [--kpi "<their KPI>"]`
+   prints the library use cases that match, with today's three KPIs, and either `card` (several match:
+   ask it, then run `find` again with the name picked) or `card1` (one matches). If nothing matches, say
+   so and ask for the use case's name as the export or the first card shows it.
+2. **Card 1, the KPI.** `core-AskUserQuestion` with `card1` word for word: the KPI (left out when they
+   already named it), whether it is better going up or down, and how it is counted. Skip it when the
+   KPI comes from the case just built: its direction, count and questions are already known.
+3. **Draft.** Write `working/kpi/suggestion.json` as the script's docstring describes: `sub_category` as
+   `find` printed it; `kpi` in at most 6 words; `better` (up or down); `counted` ("Time for each one"
+   becomes days or hours from the KPI's wording, "Share of a list" becomes "% of <the list>"); `item`,
+   what one of them is, singular or plural; and the `questions` the kind of KPI needs (a count: effort
+   and volume; a time: time; a share: share), written as Part 8 of the rules asks: only what is true
+   today, never a target. Leave a question out and the script drafts it. Then run
+   `python3 scripts/suggest_kpi.py draft working/kpi/suggestion.json --private "<name>"`, with one
+   `--private` for each organization, team, customer or person name said in this session. It copies
+   answer ranges and defaults from the closest library KPI, never from the user's answers.
+   If it says the KPI is an outcome (a count or share that should go down, or a word such as
+   satisfaction, errors or revenue), say so in one line and offer two or three activities that lead it,
+   as Part 8, section 3 does; the outcome becomes what it can lead to. Draft again with the one they pick.
+4. **Card 2, the preview.** In one turn with no chat text: `render_ui` with `preview_card` as the raw
+   card, then `core-AskUserQuestion` with `card2` word for word: which of today's KPIs it replaces (only
+   those it can replace: the first KPI stays a count of work done), why it fits better, and whether to
+   keep the follow-up questions. If they reword the questions, update the file before the last step.
+5. **Final check.** Add `replaces`, `why` and any new wording to `suggestion.json` and run `draft` again
+   with `--final`. If it names a problem (a name, an email or web address, a phone number, an amount, a
+   number in "Why", wording aimed at an AI, or a rule the KPI breaks), ask for new wording for that one
+   line and run it again. Never edit the file it writes.
+6. **Deliver.** Save the file it wrote to `output/`, then reply in a few lines starting "Your KPI
+   suggestion is ready.":
+   - the `link` as "[Open it on GitHub](link)", then what happens: select **Create** (a GitHub account
+     is needed, a free one works, and their GitHub username shows on it); the repo owner reviews it,
+     and once it is added the skill suggests it for {use case} in place of {the KPI it replaces};
+   - that it holds nothing from their export or answers, and the answer ranges come from the library;
+   - the file's name: if the link doesn't open, its lines can be pasted into a new KPI suggestion on
+     GitHub.
+   Never open the link, sign in or post for the user.
+
 ## When NOT to use
-This skill builds one thing: a business case for a team's Cowork spend from that team's usage export. Hand off anything else.
+This skill builds a business case for a team's Cowork spend from that team's usage export, and takes suggestions for its KPI library. Hand off anything else.
 - **One person's own Cowork history or impact** ("what has Cowork done for me", "how much time has Cowork saved me"): that is a personal impact report, not a business case. Say so and do not ask for an export.
 - **A general deck with no usage export behind it** (a pitch, a strategy deck, a Cowork overview): use the standard PowerPoint skill.
 - **Usage reports for other tools** (GitHub Copilot, IDE assistants, Microsoft 365 Copilot adoption dashboards): out of scope.
@@ -224,7 +314,8 @@ This skill builds one thing: a business case for a team's Cowork spend from that
 - **Not in the library.** If a sub-category has no library row, say so, propose activity KPIs written for the session under Rules 37 and 38, and label them "written for this session".
 - **Ask before risky actions.** Build only a new deck in the user's own OneDrive. Never overwrite or edit an existing deck unless the user names it and asks for the change. Never send, share or post the deck, or email anyone; delivery is the link in chat.
 - **No promises.** Results are modeled until the owner reads them in their own system. Write "could", never "will" or "saves". The deck carries no ask, recommendation or funding request.
-- **Stay within the export.** Do not look up other people's data, the customer's financials or anything outside the export and the session answers.
+- **Stay within the export.** Do not look up other people's data, the customer's financials or anything outside the export (or the one A365 table pulled in its place) and the session answers.
+- **A KPI suggestion is public.** Never ask for names, contact details, numbers from the user's work or any sign-in, and never put anything from the export or the answers in one. The user opens the link and posts it themselves.
 
 ## Rules that are easy to miss
 - Assisted hours are the human-equivalent work Cowork did. They are never time spent in Cowork and

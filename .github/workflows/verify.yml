@@ -2,7 +2,11 @@ name: verify
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: write
 
 jobs:
   verify:
@@ -14,5 +18,15 @@ jobs:
           python-version: "3.12"
       - name: Skill checks
         run: python3 skill/cowork-business-case/scripts/verify_skill.py
-      - name: The zip matches the skill and stays within Cowork's file limit
-        run: python3 tools/build_dist.py --check
+      - name: KPI suggestions are complete and name nothing private
+        run: python3 tools/kpi_suggestions.py check
+      - name: Rebuild the zip, with merged KPI suggestions in its library
+        run: python3 tools/build_dist.py && python3 tools/build_dist.py --check
+      - name: Save the rebuilt zip
+        if: github.event_name == 'push'
+        run: |
+          if git diff --quiet -- cowork-business-case.zip; then echo "The zip is up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild the skill zip with merged KPI suggestions" -- cowork-business-case.zip
+          git push

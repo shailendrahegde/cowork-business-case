@@ -5,6 +5,7 @@
     python3 prepare_export.py <export.xlsx|csv> --out <dir> --period 2026-11-16 2026-12-15   (only for dates the user gave)
     python3 prepare_export.py <export.xlsx|csv> --out <dir> --kpi-card C D   (letters, names or the pick card's answers)
     python3 prepare_export.py <export.xlsx|csv> --out <dir> --within "<names picked>" --level domain   (large exports)
+    python3 prepare_export.py <a365_pull.json> --out <dir> --period 2026-11-19 2026-12-18 --pulled 2026-12-18   (second path)
 
 The period is never asked. Dates the user gave (--period) come first, then dates in the file name or the
 export; otherwise it is the 30 days ending --ending (default today), the window the A365 Business Analytics
@@ -15,11 +16,17 @@ shape generate_case.py reads (follow-up calls write nothing), and prints JSON: p
 the Step 1 table card (`step1_card`, for render_ui), the Step 1 question (`step1_question`, for
 AskUserQuestion), the tap list for "Pick other use cases" (`pick_card`, at the level in `pick_level`)
 and a plain-text fallback table (`use_case_table_md`).
+Second path (SKILL.md, Step 1): a .json export is an A365 Analytics run_query result, saved exactly as returned.
+The table is found whatever wraps it (a list of rows, columns and rows, or text holding JSON, a markdown table
+or CSV), its fields are matched to the export prompt's seven columns by name, and it is then read like any
+export. --map "Sessions=<field>" places a field it cannot match. Cost must be in US dollars; credits are a
+separate unit and stop the run. --pulled <date> marks the source, so the deck's notes say the table was
+pulled from A365 Analytics and when.
 An export with more than 15 use cases is rolled up to its own Category column, or Domain if that does not
 solve it (Rule 53).
 With --kpi-card it prints only the KPI card for the named rows (Rule 52).
 """
-import argparse, csv, datetime, json, os, re, sys
+import argparse, csv, datetime, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(HERE, "..", "data", "cowork_kpi_question_library.csv")
 COLS = {"sessions": "Sessions", "assisted hours": "Assisted hours (modeled)", "billed cost": "Billed cost attributed (USD)",
@@ -44,6 +51,79 @@ def parse_period(text):
         return a.isoformat(), b.isoformat()
     return None
 
+# ---------- second path: a table pulled from A365 Analytics (run_query), saved exactly as returned
+WANT = ["Sessions", "Assisted hours (modeled)", "Billed cost attributed (USD)", "Distinct users", "Domain", "Category", "Sub-category"]
+NEED = ["Sessions", "Assisted hours (modeled)", "Billed cost attributed (USD)", "Distinct users", "Sub-category"]
+
+def pull_canon(name):   # an A365 field name -> the export prompt's column ("SessionCount" -> "Sessions")
+    s = re.sub(r"([a-z])([A-Z])", r"\1 \2", str(name or ""))
+    s = re.sub(r"[_\-./]+", " ", s).lower()
+    if "sub" in s and "categor" in s: return "Sub-category"
+    if "categor" in s: return "Category"
+    if "domain" in s: return "Domain"
+    if "credit" in s: return None            # credits are a separate unit from US dollars; never converted
+    if "cost" in s or "spend" in s: return "Billed cost attributed (USD)"
+    if "assist" in s and "hour" in s: return "Assisted hours (modeled)"
+    if "session" in s: return "Sessions"
+    if "user" in s: return "Distinct users"
+    return None
+
+def pull_table(obj):   # the rows in a run_query result, whatever wraps them
+    if isinstance(obj, str):
+        t = obj.strip()
+        if t[:1] in "[{":
+            try: return pull_table(json.loads(t))
+            except ValueError: pass
+        md = [l.strip() for l in t.splitlines() if l.strip().startswith("|")]
+        if len(md) >= 3:
+            cells = lambda l: [c.strip() for c in l.strip().strip("|").split("|")]
+            return [dict(zip(cells(md[0]), cells(l))) for l in md[1:] if set(l) - set("|-: ")]
+        if "\n" in t and "," in t.splitlines()[0]:
+            return list(csv.DictReader(io.StringIO(t)))
+        return None
+    if isinstance(obj, list):
+        if obj and all(isinstance(r, dict) for r in obj) and sum(1 for k in obj[0] if pull_canon(k)) >= 2: return obj
+        for x in obj:
+            r = pull_table(x)
+            if r: return r
+        return None
+    if isinstance(obj, dict):
+        cols = next((obj[k] for k in ("columns", "headers", "header", "fields", "schema") if isinstance(obj.get(k), list)), None)
+        data = next((obj[k] for k in ("rows", "data", "values", "records", "results") if isinstance(obj.get(k), list)), None)
+        if cols and data and all(isinstance(r, (list, tuple)) for r in data):
+            names = [(c.get("name") or c.get("columnName") or c.get("displayName") or c.get("id")) if isinstance(c, dict) else c for c in cols]
+            return [dict(zip(names, r)) for r in data]
+        for v in obj.values():
+            r = pull_table(v)
+            if r: return r
+    return None
+
+def read_pull(path, pairs):
+    try: raw = json.load(open(path, encoding="utf-8-sig"))
+    except ValueError: raw = open(path, encoding="utf-8-sig").read()
+    tbl = pull_table(raw)
+    if not tbl: sys.exit("No table found in the A365 pull. Save the run_query result exactly as returned, or ask for the export.")
+    fields = list(tbl[0].keys()); fmap = {}
+    for pr in pairs or []:
+        col, _, fld = pr.partition("="); col = next((w for w in WANT if w.lower() == col.strip().lower()), col.strip())
+        if col not in WANT or fld.strip() not in fields: sys.exit(f"--map {pr}: name one of {WANT} and one of the fields returned: {fields}")
+        fmap[col] = fld.strip()
+    for col in WANT:
+        if col in fmap: continue
+        cands = [f for f in fields if pull_canon(f) == col and f not in fmap.values()]
+        if len(cands) > 1: sys.exit(f"Two fields could be {col}: {', '.join(map(str, cands))}. Pass --map \"{col}=<field>\".")
+        if cands: fmap[col] = cands[0]
+    miss = [c for c in NEED if c not in fmap]
+    if "Billed cost attributed (USD)" in miss and any("credit" in str(f).lower() for f in fields):
+        sys.exit("The A365 pull gave cost in credits only. The case needs cost in US dollars, as the export gives it; credits are a separate unit and are not converted. Ask for the export.")
+    if miss: sys.exit(f"The A365 pull has no field for: {', '.join(miss)}. Fields returned: {', '.join(map(str, fields))}. "
+                      "Pass --map \"<column>=<field>\" if one of them is it; otherwise ask for the export.")
+    def n(x):
+        try: return float(str(x).replace(",", "").replace("$", ""))
+        except ValueError: return -1.0
+    rows = [{col: r.get(f) for col, f in fmap.items()} for r in tbl]
+    return sorted(rows, key=lambda r: -n(r.get("Sessions"))), fmap   # as the export prompt sorts: sessions, highest first
+
 ap = argparse.ArgumentParser(); ap.add_argument("export"); ap.add_argument("--out", required=True)
 ap.add_argument("--industry", default="")
 ap.add_argument("--period", nargs=2, metavar=("START", "END"), default=None, help="dates the user gave in passing (YYYY-MM-DD YYYY-MM-DD); never ask for them")
@@ -51,9 +131,14 @@ ap.add_argument("--ending", default=None, help="the user's local date (YYYY-MM-D
 ap.add_argument("--kpi-card", nargs="*", default=None, help="row letters or names (e.g. C D): print the KPI card for those use cases")
 ap.add_argument("--within", nargs="*", default=None, help="domain or category names picked on a group card: print the next card (Rule 53)")
 ap.add_argument("--level", default=None, choices=["domain", "category"], help="which level the --within names are")
+ap.add_argument("--pulled", default=None, help="second path: the date the table was pulled from A365 Analytics (YYYY-MM-DD)")
+ap.add_argument("--map", nargs="*", default=None, help='second path: "Export column=field" for a field the script cannot match')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 rows, totals, period, notes = [], {}, parse_period(os.path.basename(a.export)), []
-if a.export.lower().endswith((".xlsx", ".xlsm")):
+pull_fields = None
+if a.export.lower().endswith(".json"):   # second path: the table pulled from A365 Analytics
+    rows, pull_fields = read_pull(a.export, a.map)
+elif a.export.lower().endswith((".xlsx", ".xlsm")):
     import openpyxl
     wb = openpyxl.load_workbook(a.export, data_only=True, read_only=True)
     for ws in wb.worksheets:
@@ -88,6 +173,8 @@ try:
     elif not period:   # never asked: the A365 prompt exports the last 30 days, ending the day it runs
         d1 = datetime.date.fromisoformat(a.ending) if a.ending else datetime.date.today()
         period, period_source = ((d1 - datetime.timedelta(days=29)).isoformat(), d1.isoformat()), "assumed"
+    if a.pulled:   # second path: the table came from A365 Analytics on this date
+        datetime.date.fromisoformat(a.pulled); period_source = "a365 pull"
 except ValueError: sys.exit("Dates must be YYYY-MM-DD.")
 NUMCOLS = ("Sessions", "Assisted hours (modeled)", "Billed cost attributed (USD)", "Distinct users")
 def clean(x):   # "$1,234.50" -> "1234.50"; None or "" -> ""; anything else unreadable -> None
@@ -113,7 +200,7 @@ if not follow_up:
     with open(os.path.join(a.out, name), "w", newline="") as f:
         w = csv.DictWriter(f, hdr); w.writeheader(); [w.writerow({h: r.get(h, "") for h in hdr}) for r in rows]
     with open(os.path.join(a.out, "period.json"), "w") as f:
-        json.dump({"start": period[0], "end": period[1], "source": period_source}, f)
+        json.dump(dict({"start": period[0], "end": period[1], "source": period_source}, **({"pulled": a.pulled} if a.pulled else {})), f)
 num = lambda x: float(str(x).replace(",", "")) if x not in (None, "") else 0.0
 tp = os.path.join(a.out, "period_totals.csv")
 if not follow_up and not totals and os.path.exists(tp): os.remove(tp)   # never reuse an earlier export's totals
@@ -322,6 +409,7 @@ if len(allmain) > len(main):
     md += ["", f"{len(allmain) - len(main)} more use cases with lower cost are in the deck as extra capacity; type a name to pick one."]
 md += ["", f"Reply **yes** to build on {both}, **KPI** to change a KPI, letters such as **C D** to pick other use cases, or **skip** to stay with assisted hours for now."]
 print(json.dumps({"export_csv": os.path.join(a.out, name), "period": {"start": period[0], "end": period[1]}, "period_source": period_source,
+                  **({"pulled": a.pulled, "pull_fields": pull_fields} if pull_fields or a.pulled else {}),
                   "totals": totals or "none in export; generator will sum rows and say so", "use_cases": allmain,
                   "other_bucket": other, "export_notes": notes, "large_export": big, "step1_card": step1_card,
                   "step1_question": step1_question, "pick_level": pick_level, "pick_card": pick_card,

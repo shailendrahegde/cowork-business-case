@@ -6,7 +6,7 @@ Turn your group's Cowork usage into a PowerPoint business case that links assist
 
 Cowork usage reports show assisted hours: modeled, human-equivalent hours of work that Cowork helped with, by use case. This skill takes the next step and works out what those hours could move, such as credit memos completed a month or the days an alert waits for review.
 
-It suggests a KPI for each use case from a library of about 3,000. **Keep the suggestion, pick another, or name your own.**
+It suggests a KPI for each use case from a library of about 3,000. **Keep the suggestion, pick another, or name your own.** Know a better one? [Suggest it](#contributing).
 
 ## How hours become a KPI move
 
@@ -41,7 +41,7 @@ Download the CSV it links to.
 
 ### 2. Add the skill to Cowork (first time only)
 
-1. Download [cowork-business-case.zip](cowork-business-case.zip) (v0.15, [what's new](skill/cowork-business-case/CHANGELOG.md)). Attach it as it is; there's no need to unzip it.
+1. Download [cowork-business-case.zip](cowork-business-case.zip) (v0.18, [what's new](skill/cowork-business-case/CHANGELOG.md)). Attach it as it is; there's no need to unzip it.
 2. Open a new Copilot Cowork session, select **+** to attach the zip, and send: `Add this skill.`
 
 ### 3. Build your business case
@@ -55,6 +55,32 @@ Build a Cowork business case for my group from the attached export.
 Choose use cases and KPIs, answer about 6 quick questions, and get your deck. It takes about 8 minutes.
 
 <p align="center"><img src="media/cowork-business-case-flow.gif" alt="A Cowork session: attach the export, choose use cases and KPIs, answer the questions, get the deck" width="480"></p>
+
+### Or pull the data from A365 (preview)
+
+If the A365 Analytics plugin is on in your Cowork, you can skip step 1. Add the skill (step 2), then send:
+
+```text
+Build a Cowork business case for my group. Pull the data from A365.
+```
+
+The skill asks A365 for the table the export prompt asks for: your group's last 30 days by domain, category and sub-category. The rest of the session is the same. If the plugin isn't on, or a column the case needs doesn't come back, it asks for the CSV instead.
+
+**What you need**
+
+- A Microsoft 365 Copilot license with access to Cowork.
+- A Business Analytics role. Results stay within your role's scope.
+- To be included in your organization's Copilot and Agent Metrics Export policy. It's on by default, and changes take up to 24 hours.
+- The A365 Analytics plugin switched on in Cowork, under Customize > Plugins. Your admin deploys it in the Microsoft 365 admin center, under Agents > Tools.
+
+**Preview caveats**
+
+- The plugin is part of Microsoft's Frontier preview program and is covered by the preview terms in your customer agreement. What it returns, and how, can change.
+- It isn't offered in GCC, GCC High, DoD or China (21Vianet) clouds.
+- Its numbers match the A365 dashboards. Groups smaller than your organization's minimum group size are suppressed, as in the export.
+- The case needs cost in US dollars. Credits are a separate unit, and the skill doesn't convert them.
+
+Setup details: [How to use the A365 Business Analytics Cowork plugin](https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/advanced/cowork-plugin).
 
 ## What you get
 
@@ -72,3 +98,31 @@ Download the [demo deck](examples/cowork-business-case-demo-data.pptx). It is bu
 ## How many credits
 
 Most runs have clocked between 300 and 800 credits each to build a business case.
+
+## Contributing
+
+Know a KPI that fits a use case better than the three the skill offers? Suggest it. Once it's added to the library, the skill offers it to every team with that use case.
+
+In Cowork, with the skill added, send `I have a better KPI for <use case>.` The skill asks a few questions and gives you a link that opens your suggestion on GitHub, filled in.
+
+Or [open a KPI suggestion](https://github.com/shailendrahegde/cowork-business-case/issues/new?template=kpi-suggestion.md) and fill in these lines:
+
+```text
+Use case: Interviewing & Selection
+KPI: Interview debriefs written
+Replaces: Interviews held
+Better when: up
+Counted as: count per week
+Item: interview debrief
+Effort question: About how many hours of work go into one interview debrief?
+Volume question: On average, how many interview debriefs does one person write in a typical week?
+Why: A written debrief is what the hiring panel decides on.
+```
+
+- **Use case** and **Replaces:** the use case, and which of its three KPIs yours should replace, named as the skill shows them.
+- **Better when** and **Counted as:** a count per week or per month, or a share of a list such as % of key accounts, is better when it goes up. A time for each one, in days or hours, is better when it goes down.
+- **Item:** what one of them is. Singular or plural both work.
+- **Questions:** a count needs both an **Effort question** (the hours of work for one item) and a **Volume question** (how many one person does in a typical week or month). A time needs one **Time question** (how long one item takes today, start to finish). A share needs one **Share question** (what share of the list is covered today). Fill in only the ones your KPI needs, and ask about today, never a target.
+- **Why:** one sentence on why it fits better.
+
+Use plain words, with no names, links, numbers or details from your own work. Any other lines or characters are refused, and each suggestion is reviewed before it's added.
