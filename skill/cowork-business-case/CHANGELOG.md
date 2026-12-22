@@ -2,6 +2,13 @@
 
 Each saved change adds a version. Small fixes and wording bump the second number (0.1 → 0.2). A change to the deck pages, the KPI library or the session flow is also a minor bump until 1.0. 1.0 is the first version tested end to end with a customer export. Each entry lists what changed and why.
 
+## v0.22 (22 Dec 2026)
+
+- KPI library reviewed against the work each sub-category really does. Every one of the 3,054 KPIs was checked for activities that belong to another function (stress tests offered to strategy teams), work done a few times a year, numbers nobody counts, three variations of one narrow idea, outcomes posing as activities, and freed time sent to unrelated work. 383 KPIs are new and 316 more keep their name with their questions, limits or freed-time wording fixed. Rank 1, the KPI suggested first, changed in 198 sub-categories, usually to the team's most routine output (Service Desk: tickets resolved; Corporate & Business Unit Strategy: decision papers delivered to leadership).
+- Shared work. Counts that several people make together (executive briefings, board packs, launches, campaigns, events, bids, postmortems; 79 KPIs) now ask "About how many hours go into one {item}, counting everyone who works on it?" and "In a typical month, about how many {items} does the team {verb} in total?". The total is used as it is, never multiplied by people; the inputs slide says "team hours per {item}" and the notes say why. A typed KPI can be marked shared. Rule 47 and the question guide describe the test: if the team made one more, would most of the hours come from one person?
+- The library now passes the deck's writing check throughout (71 lines used to trip it, such as banned words in freed-time wording).
+- Checks: verify_skill accepts the shared question form and requires a count's two questions to agree (both per person or both team).
+
 ## v0.21 (22 Dec 2026)
 
 - Three sub-categories now build every time. Before, every case with three failed on the inputs slide (the table ran off the slide in all 36 test decks). With three, each sub-category's KPI row (its name, "KPI: …" with the lever, "Slide N: the KPI this work moves") heads its inputs, the inputs drop the sub-category in front, and the answer and its modeled value share one column. One or two sub-categories keep the table as before; their decks are unchanged.

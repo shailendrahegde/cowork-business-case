@@ -11,12 +11,12 @@ description: >
   Do NOT use for a personal Cowork impact report, a general deck with no usage export behind it, or
   usage reports for other tools such as GitHub Copilot.
 metadata:
-  version: "0.21"
+  version: "0.22"
 ---
 
 # Cowork business case
 
-Version 0.21 (22 Dec 2026). See CHANGELOG.md.
+Version 0.22 (22 Dec 2026). See CHANGELOG.md.
 
 The user brings a Cowork usage export. You orient them, ask a few questions about how the work runs
 today, and build a deck that links what the group used Cowork for to leading KPIs the owner can watch
@@ -26,7 +26,7 @@ question and slide.
 | File | What it governs |
 |---|---|
 | `reference/cowork_session_intro.md` | Exactly what to say at each of the five moments of the session |
-| `reference/cowork_case_constitution.md` | The flow (Part 0) and Rules 1–54, plus writing rules (Part 7), the question guide (Part 8) and the deck page list (Part 9). Rules 37–41 govern KPIs, questions and rounding; Rule 45 governs how KPI moves are shown; Rule 46 governs outcomes and labels; Rule 47 governs per-person counts; Rules 48–50 govern the decision budget, the first-30-days slide and verified delivery; Rule 51 shows the sub-category table as a card with the first question under it; Rule 52 splits a change of sub-category from a change of KPI; Rule 53 rolls large exports up to Category, then Domain |
+| `reference/cowork_case_constitution.md` | The flow (Part 0) and Rules 1–54, plus writing rules (Part 7), the question guide (Part 8) and the deck page list (Part 9). Rules 37–41 govern KPIs, questions and rounding; Rule 45 governs how KPI moves are shown; Rule 46 governs outcomes and labels; Rule 47 governs per-person and shared counts; Rules 48–50 govern the decision budget, the first-30-days slide and verified delivery; Rule 51 shows the sub-category table as a card with the first question under it; Rule 52 splits a change of sub-category from a change of KPI; Rule 53 rolls large exports up to Category, then Domain |
 | `reference/generator_answers_schema.md` | The answers file the generator reads, and its outputs |
 | `scripts/verify_skill.py` | Run after any change: checks the session text and two example decks against Rules 35 and 45 (prints PASS/FAIL) |
 | `data/cowork_kpi_question_library.csv` | Three leading KPIs per sub-category with question wording, ranges and defaults (a guide, not a script) |
@@ -181,7 +181,8 @@ option description. "Don't know" is always a quiet option. Aim for about 6 taps 
    label names the sub-category, so the question can say "this work"). For each KPI: time on the work, then the library's slot questions, adapted (Part 8 of
    the rules file): the team's nouns; output counts as an average per
    person ("On average, how many X does one person Y in a typical week?"), never "you personally", with
-   ranges for one person (Rule 47); work waiting for the shared queue; a week for fast work. Ask only
+   ranges for one person (Rule 47); a KPI whose library questions are marked `team` (shared work such as executive
+   briefings) asks the team's total and everyone's hours for one item, never multiplied by people; work waiting for the shared queue; a week for fast work. Ask only
    what is true today; never a target or what a number should be (Rule 38). Up to 4 questions per
    card, about 6 in all; defaults fill the rest, labelled "assumed". Waiting work that would clear in
    under a month is noted in the deck, not asked (Rule 41).

@@ -301,6 +301,12 @@ def build_priority(i, a):
         if "target" in given: S["target"] = slot("target")
     elif lens == "Avoid":
         S["outside_cost"] = slot("outside_cost"); S["outside_volume"] = slot("outside_volume")
+    # Rule 47: shared work (several people on each item) is asked as the team's total and all-in hours; never multiplied
+    p["shared"] = lens == "More" and bool(k.get("shared") if custom else (lib_slot(ref, "effort") or {}).get("ask_as") == "team")
+    if p["shared"] and "volume" in S and S["volume"].get("per") == "person" and not (given.get("volume") or {}).get("per"):
+        S["volume"]["per"] = "team"   # a shared item's count is the team's total
+    if p["shared"] and "volume" in S and S["volume"].get("per") != "person":
+        p["notes"].append(f"Several people work on each {kpi['item']}, so the count was asked as the group's total and the hours as everyone's hours for one {kpi['item']}; the count is not multiplied by people.")
     # Rule 47: a volume asked per person is multiplied by the export's user count for this sub-category
     if "volume" in S and S["volume"].get("per") == "person":
         V_ = S["volume"]; V_["each"] = V_["value"]; V_["value"] = kround(V_["each"] * d["u"], "count")
@@ -754,7 +760,7 @@ def inputs_used(p):
 
 def slot_label(p, nm):
     W = p["w"]; sl = p["slots"][nm]
-    return {"effort": f"{'minutes' if is_minutes(sl) else 'hours'} per {W['item']}", "waiting": f"{W['items']} {W['waiting_word']}",
+    return {"effort": f"{'team ' if p.get('shared') else ''}{'minutes' if is_minutes(sl) else 'hours'} per {W['item']}", "waiting": f"{W['items']} {W['waiting_word']}",
             "volume": (f"{W['items']} per person a {unit_period(sl['unit'])}" if sl.get('each') is not None else f"{W['items']} a month"), "cycle": f"{p.get('unit', 'days')} per {W['item']}", "hands_on": f"hands-on hours per {W['item']}",
             "rate": f"{W['kpi']} today", "target": "target", "outside_cost": f"outside cost per {W['item']}",
             "outside_volume": f"{W['items']} sent outside"}[nm]

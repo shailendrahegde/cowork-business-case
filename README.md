@@ -41,7 +41,7 @@ Download the CSV it links to.
 
 ### 2. Add the skill to Cowork (first time only)
 
-1. Download [cowork-business-case.zip](cowork-business-case.zip) (v0.21, [what's new](skill/cowork-business-case/CHANGELOG.md)). Attach it as it is; there's no need to unzip it.
+1. Download [cowork-business-case.zip](cowork-business-case.zip) (v0.22, [what's new](skill/cowork-business-case/CHANGELOG.md)). Attach it as it is; there's no need to unzip it.
 2. Open a new Copilot Cowork session, select **+** to attach the zip, and send: `Add this skill.`
 
 ### 3. Build your business case

@@ -87,7 +87,7 @@ def ok(name, cond, detail=""): res.append((name, bool(cond), detail))
 S = open(f"{SK}/SKILL.md").read(); I = open(f"{SK}/reference/cowork_session_intro.md").read()
 C = open(f"{SK}/reference/cowork_case_constitution.md").read(); L = open(f"{SK}/CHANGELOG.md").read(); D = C
 step2 = S[S.index("## Step 2"):S.index("## Step 3")]
-ok("SKILL: version 0.21", 'version: "0.21"' in S and "Version 0.21" in S and "## v0.21" in L)
+ok("SKILL: version 0.22", 'version: "0.22"' in S and "Version 0.22" in S and "## v0.22" in L)
 _ex = f"{SK}/examples/example_export_hr_2026-11-11_to_2026-12-10.csv"
 _pe = subprocess.run(["python3", f"{SK}/scripts/prepare_export.py", _ex, "--out", tempfile.mkdtemp()], capture_output=True, text=True)
 _pj = json.loads(_pe.stdout) if _pe.returncode == 0 else {}
@@ -371,7 +371,11 @@ ok("Constitution: Rules 48-50 present", all(f"**Rule {n}." in C for n in (48, 49
 import csv as _csv
 _lib = list(_csv.DictReader(open(f"{SK}/data/cowork_kpi_question_library.csv")))
 _vq = [(r[f"q{i}_question"], r[f"q{i}_ask_as"]) for r in _lib for i in (1, 2, 3) if r[f"q{i}_slot"] == "volume"]
-ok("Library: every volume question asks an average per person (Rule 47)", _vq and all(a == "per person" and q.startswith("On average") and "personally" not in q for q, a in _vq), f"{sum(not q.startswith('On average') for q, _ in _vq)} not reworded")
+_vbad = [q for q, a in _vq if not ((a == "per person" and q.startswith("On average") and "one person" in q) or
+                                   (a == "team" and q.startswith("In a typical") and "the team" in q and "in total" in q)) or "personally" in q]
+ok("Library: every volume question asks one person's average, or the team's total for shared work (Rule 47)", _vq and not _vbad, _vbad[:3])
+_sh = [r for r in _lib if r["lens"] == "More" and len({r[f"q{i}_ask_as"] for i in (1, 2, 3) if r[f"q{i}_slot"] in ("effort", "volume")}) != 1]
+ok("Library: a count's effort and volume questions are both per person or both team (shared work, Rule 47)", not _sh, [(r["sub_category"], r["kpi"]) for r in _sh[:3]])
 ok("Constitution: Rule 47 present", "**Rule 47." in C and "| Volume check |" in C)
 _long = [q for r in _lib for i in (1, 2, 3) for q in [r[f"q{i}_question"]] if q and len(q.split()) > 20]
 ok("Library: no question over 20 words (Rule 48)", not _long, _long[:3])
