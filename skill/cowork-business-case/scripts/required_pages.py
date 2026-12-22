@@ -7,12 +7,12 @@ The spec for these pages is Part 9 of cowork_case_constitution.md. Every figure 
 CASE fields (all computed or answered in the session, never typed in by hand):
   industry        e.g. "banking"
   total_hours     assisted hours in the export
-  use_case_count  number of use cases in the export
+  sub_category_count  number of sub-categories in the export
   users           distinct users
   recapture       share of freed time that goes back into the work, 0.5-1.0
   rate            labor rate, $/hour
-  priorities      list of dicts, one per priority use case, in slide order:
-      use          what the team used Cowork for, in plain words ("KYC reviews")
+  priorities      list of dicts, one per priority sub-category, in slide order:
+      use          what the group used Cowork for, in plain words ("KYC reviews")
       short        short label for the chain arrow ("KYC")
       kpi          the KPI in the team's words ("overdue KYC reviews")
       move         the modeled monthly move, formatted ("+41 reviews")
@@ -22,7 +22,7 @@ CASE fields (all computed or answered in the session, never typed in by hand):
       target       target at the recapture rate ("+41 reviews a month; cleared in about 12 months")
       queue        where the freed time goes ("Overdue periodic-review queue")
       objective    the objective it serves, short ("current KYC files")
-  kpi_slides      (first, last) 1-based slide numbers of the KPI and other-use-case slides
+  kpi_slides      (first, last) 1-based slide numbers of the KPI and other-sub-category slides
   path            "kpi" or "skip"
 """
 
@@ -36,9 +36,9 @@ def _join(xs):
 def intro_paragraph(case):
     pr=case["priorities"]
     if case.get("path")=="skip" or not pr:
-        return ("Each use case points to a KPI leaders track. Cowork gives the team time back, and this case shows that time as capacity "
-                "for each use case. Measuring the KPIs is the next step.")
-    lead="The row below follows the use case" if len(pr)==1 else "Each row follows one use case"
+        return ("Each sub-category points to a KPI leaders track. Cowork gives the team time back, and this case shows that time as capacity "
+                "for each sub-category. Measuring the KPIs is the next step.")
+    lead="The row below follows the sub-category" if len(pr)==1 else "Each row follows one sub-category"
     return (f"{lead}: the hours Cowork did, the time the team gets back and puts into the same work, "
             "the KPI that time can move, and what that can lead to over time. The KPI moves are estimates until each one is measured.")
 
@@ -52,16 +52,16 @@ def intro_slide(s,case):
     FS=16; fh=int(lines_of(text,FS,CW-182880)*FS*12700*1.3+182880)
     tb(s,M,330000,CW,436168,"INTRODUCTION",12,EYE,True,ls=2)
     tb(s,M,560000,CW,830000,f"Cowork's {case['total_hours']:,.0f} hours could move {NUM_WORDS.get(n,n)} {case['industry']} KPI{'s' if n!=1 else ''}" if not skip
-       else f"Cowork's {case['total_hours']:,.0f} hours become capacity across {case['use_case_count']} use cases",24,INK,False,HF)
+       else f"Cowork's {case['total_hours']:,.0f} hours become capacity across {case['sub_category_count']} sub-categories",24,INK,False,HF)
     tb(s,M,1400000,CW,fh,text,FS,INK)
     gap=60000; k=4 if not skip else 2; w=(CW-(k-1)*gap)/k
-    heads=[("USE CASE","From the usage export"),("TIME BACK",f"{R:.0%} back into the same work"),("KPI MOVE","Estimated until Day 90"),("CAN LEAD TO","Over time")][:k]
+    heads=[("SUB-CATEGORY","From the usage export"),("TIME BACK",f"{R:.0%} back into the same work"),("KPI MOVE","Estimated until Day 90"),("CAN LEAD TO","Over time")][:k]
     hy=1400000+fh+120000
     for i,(lab,stat) in enumerate(heads):
         tb(s,M+i*(w+gap),hy,w,480000,None,12,EYE,paras=[{"text":lab,"sizePt":12,"bold":True,"color":ACC if lab=="KPI MOVE" else EYE},
                                                       {"text":stat,"sizePt":12,"color":MUTED}])
     if skip:
-        rows=[[(f"{case['use_case_count']} use cases",f"{case['total_hours']:,.0f} hrs of Cowork work"),(f"{case['total_hours']*R:,.0f} hrs back in the work","Capacity by use case")]]
+        rows=[[(f"{case['sub_category_count']} sub-categories",f"{case['total_hours']:,.0f} hrs of Cowork work"),(f"{case['total_hours']*R:,.0f} hrs back in the work","Capacity by sub-category")]]
     else:
         rows=[[(_cap(p['use']),f"{_hrs(p['hours'])} of Cowork work"),(f"{_hrs(p['put'])} back into {p['short']}",f"{R:.0%} of the time Cowork freed"),
                (_cap(p['move']),_cap(p['kpi'])),(_cap(p['outcome']),"")] for p in pr]
@@ -83,18 +83,18 @@ def intro_slide(s,case):
     if rh<520000: ERR.append(f"slide {s}: too many KPI rows for the intro chain")
     yb=y0+len(rows)*(rh+rg)-rg
     if other:
-        tb(s,M,yb+60000,CW,300000,f"{other} other use case{'s' if other!=1 else ''}: {_hrs(case['other_hours'])} of Cowork work, shown as capacity only"+(f" (slide {case['others_slide']})." if case.get('others_slide') else "."),12,MUTED)
+        tb(s,M,yb+60000,CW,300000,f"{other} other sub-categor{'ies' if other!=1 else 'y'}: {_hrs(case['other_hours'])} of Cowork work, shown as capacity only"+(f" (slide {case['others_slide']})." if case.get('others_slide') else "."),12,MUTED)
     a_,b_=case["kpi_slides"]
     if skip:
         tb(s,M,6150000,CW,300000,f"Cowork work: usage export. Capacity: derived from session inputs (slide {a_}). Suggested KPIs: Cowork KPI library.",12,MUTED)
     else:
         tb(s,M,6150000,CW,300000,f"Cowork work: usage export. Time back: derived from session inputs. KPI moves: scenarios (slides {a_} to {b_}). Outcomes: Cowork KPI library.",12,MUTED)
     notes(s,"\n".join([
-        "Purpose: introduce the idea before any numbers. Each row is one use case, read left to right.","",
-        "Say it simply: what the team uses Cowork for shows what it is trying to achieve. "+" ".join(f"{_cap(p['use'])} points to {p['kpi']}." for p in pr)+
+        "Purpose: introduce the idea before any numbers. Each row is one sub-category, read left to right.","",
+        "Say it simply: what the group uses Cowork for shows what it is trying to achieve. "+" ".join(f"{_cap(p['use'])} points to {p['kpi']}." for p in pr)+
         (" Cowork gives the team time back; put back into the same work, that time can move those numbers. Nobody has measured them with Cowork yet, so the deck estimates how far each could move." if not skip else
-         " Cowork gives the team time back. This deck shows that time as extra capacity for each use case; the KPIs are measured later."),"",
-        f"Across the export: {case['total_hours']:,.1f} assisted hours across {case['use_case_count']} use cases and {case.get('users_label', str(case['users']) + ' users')}.",
+         " Cowork gives the team time back. This deck shows that time as extra capacity for each sub-category; the KPIs are measured later."),"",
+        f"Across the export: {case['total_hours']:,.1f} assisted hours across {case['sub_category_count']} sub-categories and {case.get('users_label', str(case['users']) + ' users')}.",
         *([f"Row {j+1}, {p['use']}: Cowork did {p['hours']:,.1f} hours (measured). {R:.0%} of the hours that count go back into the same work: {p['put']:,.1f} hours (derived; each KPI slide limits this to the team's own time on the work). "
            f"KPI move: {p['kpi']} {p['move']} (modeled until measured). It can lead to {p['outcome']} over time; the case does not estimate that (Cowork KPI library)." for j,p in enumerate(pr)] if not skip else
           ["The chain ends at capacity on this path: no KPI questions were asked, and the suggested KPIs come from the Cowork KPI library."]),
@@ -128,7 +128,7 @@ def modeled_gains_slide(s,case):
         "Agree first: the case claims no cash savings or P&L change (see the appendix). Hours given back are an estimate and are often rejected as proof of ROI, so do not lean on them.",
         "Option 1 measures each KPI in the owner's own system: "+"; ".join(f"{p['kpi']} in {p['system']}" for p in pr)+". Option 2 makes the gain happen: it turns real only if managers point the freed time at the queue, set a target and fix the steps Cowork does not touch.",
         "Either way, the KPI owner owns the proof, and Day 90 figures replace the scenarios.",
-        "If they want a P&L line, ask which cost line they would accept (overtime, contractor hours, outside spend) and rebuild that use case on an Avoid KPI from the library."]))
+        "If they want a P&L line, ask which cost line they would accept (overtime, contractor hours, outside spend) and rebuild that sub-category on an Avoid KPI from the library."]))
 
 def realization_slide(s,case):
     pr=case["priorities"]; R=case["recapture"]
@@ -140,27 +140,32 @@ def realization_slide(s,case):
     sh(s,"rect",M,y,CW,hh,NAVY); x=M
     for nm,cw,_ in cols: tb(s,x+80000,y+20000,cw-160000,hh-40000,nm,12,"FFFFFF",True); x+=cw
     y+=hh
+    rows=[]
     for p in pr:
         vals=[(p[k] if k else "Named at Day 0") for _,_,k in cols]
-        vals[0]=vals[0][0].upper()+vals[0][1:]
-        nl=max(lines_of(v,13,cw-160000) for v,(_,cw,_) in zip(vals,cols)); rh=int(nl*13*12700*1.25+200000)
+        vals[0]=vals[0][0].upper()+vals[0][1:]; rows.append(vals)
+    def heights(z): return [int(max(lines_of(v,z,cw-160000,BF,j==0) for j,(v,(_,cw,_)) in enumerate(zip(vals,cols)))*z*12700*1.25+200000) for vals in rows]   # the KPI column is bold
+    # 13pt rows with the weekly band under them; then 12pt; then the band moves to the notes (v0.21: three long KPI rows)
+    z,band=next(((z,b) for b in (True,False) for z in (13,12) if y+sum(heights(z))+(950000 if b else 0)<=6100000),(12,False))
+    for vals,rh in zip(rows,heights(z)):
         sh(s,"rect",M,y,CW,rh,CARD,line=HAIR,lw=9525); x=M
         for j,(v,(nm,cw,_)) in enumerate(zip(vals,cols)):
-            tb(s,x+80000,y+30000,cw-160000,rh-60000,v,13,INK,j==0); x+=cw
+            tb(s,x+80000,y+30000,cw-160000,rh-60000,v,z,INK,j==0); x+=cw
         y+=rh
-    if y+950000>6100000: ERR.append(f"slide {s}: realization plan too tall; shorten cells")
-    sh(s,"rect",M,y+250000,CW,700000,NAVY,text="Weekly: the owner reads one number from the same report. Day 90: measured change replaces the scenario on each KPI slide.",size=14,color="FFFFFF")
+    if y>6100000: ERR.append(f"slide {s}: realization plan too tall; shorten cells")
+    WEEKLY="Weekly: the owner reads one number from the same report. Day 90: measured change replaces the scenario on each KPI slide."
+    if band: sh(s,"rect",M,y+250000,CW,700000,NAVY,text=WEEKLY,size=14,color="FFFFFF")
     tb(s,M,6150000,CW,300000,f"Baselines: session answers. Targets: scenarios at {R:.0%} back in the work. Systems of record: Cowork KPI library.",12,MUTED)
     notes(s,"\n".join([
         "This turns the scenarios into commitments the business owns.",
         "For each KPI: the owner confirms the report, reads the baseline from it (replacing the session estimate), accepts or changes the target, and says where the freed time goes.",
         "Targets come from the KPI slides: "+"; ".join(f"{p['kpi']}: {p['target']}" for p in pr)+".",
-        "Owners are named at Day 0, per the measurement plan."]))
+        "Owners are named at Day 0, per the measurement plan."]+([] if band else [WEEKLY+" (Kept off the slide for space.)"])))
 
 def check_required(roles,path="kpi"):
     """roles: list of page roles in deck order. Raises if a required page is missing or out of order.
-    On the Skip KPIs path the KPI pages are replaced by one use-case table page (role 'usecases')."""
-    order=[("usecases" if r=="kpi+" else r) for r in REQUIRED_ORDER if not (path=="skip" and r=="other*")] if path=="skip" else REQUIRED_ORDER
+    On the Skip KPIs path the KPI pages are replaced by one sub-category table page (role 'subcategories')."""
+    order=[("subcategories" if r=="kpi+" else r) for r in REQUIRED_ORDER if not (path=="skip" and r=="other*")] if path=="skip" else REQUIRED_ORDER
     seq=[r for r in roles]
     i=0
     for r in order:

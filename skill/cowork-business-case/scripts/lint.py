@@ -35,6 +35,18 @@ NOTES_ONLY = {
     "math with no plain-words step": r"^Math:",
 }
 TITLE_EXEMPT_EYEBROWS = {"APPENDIX", "YOUR INPUTS", "HOW THE SCENARIOS ARE BUILT"}
+# Rule 54: the rows are sub-categories, A365's name for the level the export is grouped by. "Use case" is
+# A365's level below; it may appear only in the chain "sub-category > use case" and in library or user text
+# that names the work itself ("AI use cases assessed"). Kept out of BLOCK, which also screens library text.
+LEVEL_NAME = "old level name (Rule 54)"
+LEVEL_RX = re.compile(r"\buse[ -]cases?\b", re.I)
+LEVEL_OK = re.compile(r"sub-categor(y|ies)\s*>\s*use[ -]cases?", re.I)
+def level_hits(t, exempt=()):
+    """Spans of "use case" that are neither the A365 level chain nor inside exempt text (same-length blanking keeps positions)."""
+    low = LEVEL_OK.sub(lambda m: " " * len(m.group()), t.lower())
+    for e in sorted({" ".join(str(x).lower().split()) for x in exempt if x}, key=len, reverse=True):
+        if LEVEL_RX.search(e): low = low.replace(e, " " * len(e))
+    return [(m.start(), m.end()) for m in LEVEL_RX.finditer(low)]
 
 def _texts(patches):
     """Yield (slide, kind, text). kind is 'notes', 'title' or 'slide'."""
@@ -49,7 +61,7 @@ def _texts(patches):
         for para in p.get("paragraphs") or []:
             yield s, "slide", para["text"]
 
-def lint(patches, offset=0):
+def lint(patches, offset=0, exempt=()):
     hits, warns = [], []
     eyebrow = {}
     for p in patches:
@@ -61,6 +73,8 @@ def lint(patches, offset=0):
             if kind == "notes" and name in NOTES_ALLOWED: continue
             for m in re.finditer(rx, t, re.I | re.M):
                 hits.append((n, kind, name, t[max(0, m.start()-50):m.end()+50].replace("\n", " ")))
+        for a, b in level_hits(t, exempt):
+            hits.append((n, kind, LEVEL_NAME, t[max(0, a-50):b+50].replace("\n", " ")))
         if kind == "notes":
             for name, rx in NOTES_ONLY.items():
                 for m in re.finditer(rx, t, re.I | re.M):
@@ -97,6 +111,7 @@ def allowed_set(values):
     A=set()
     for v in values: A|=variants(v)
     return A
+PRODUCT_NAMES=_re.compile(r'\b(A365|M365|Microsoft 365)\b')
 def numcheck(patches,values,structural=()):
     A=allowed_set(values)|set(structural)
     bad=[]
@@ -104,6 +119,7 @@ def numcheck(patches,values,structural=()):
         if p.get('op') not in ('add_text_box','add_shape'): continue
         texts=[p.get('text') or '']+[q['text'] for q in p.get('paragraphs') or []]
         for t in texts:
+            t=PRODUCT_NAMES.sub('',t)   # product names carry digits that are not figures (A365)
             for m in _re.finditer(r'\d[\d,]*\.?\d*',t):
                 tok=m.group().rstrip('.,')
                 if tok not in A: bad.append((p['slide'],tok,t[:70]))

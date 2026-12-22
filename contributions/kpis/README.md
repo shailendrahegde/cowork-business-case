@@ -4,7 +4,7 @@ Each file here is a KPI added to the library from a suggestion (see Contributing
 
 How a suggestion gets here:
 
-1. Someone opens an issue holding the suggestion's lines, from the skill's link or the README.
+1. Someone opens an issue in the repo's Issues with the suggestion's lines, as Contributing in the README shows.
 2. Nothing runs when the issue is opened. To add it, the repo owner gives the issue the label `kpi-accepted`.
 3. The label starts a check that reads the issue again and rebuilds the suggestion from the library. If it passes, the KPI's file is added here, the skill zip is rebuilt and the issue is closed. If not, the check comments with the line to fix and takes the label off.
 

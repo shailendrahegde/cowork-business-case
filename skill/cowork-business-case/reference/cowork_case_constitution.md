@@ -9,7 +9,7 @@ The test for every line: would a skeptical finance partner accept it without ask
 
 ## Part 0. The flow (one sitting, no follow-up with anyone outside the session)
 
-**Throughout: orient the user.** The person running the tool may be new to tying Cowork use to business results. `cowork_session_intro.md` holds what the tool says and when: an opening message before anything else, the case's own figures after the export is read, a one-line link from use case to objective at KPI choice, a one-line link from KPI to objective before each KPI's questions, and a recap of the chain before the build. Every one of these is a version of the master paragraph in that file, and none of them adds a question.
+**Throughout: orient the user.** The person running the tool may be new to tying Cowork use to business results. `cowork_session_intro.md` holds what the tool says and when: an opening message before anything else, the case's own figures after the export is read, a one-line link from sub-category to objective at KPI choice, a one-line link from KPI to objective before each KPI's questions, and a recap of the chain before the build. Every one of these is a version of the master paragraph in that file, and none of them adds a question.
 
 **Step 0. Read the export.**
 - The export is the main path. Where the A365 Analytics plugin is on, the user may ask to pull the same table straight from A365 instead (SKILL.md, Step 1, second path). It is read exactly like the export, and the deck's notes say it was pulled and when. A field that does not come back, or cost in credits only, sends the user back to the export; nothing is filled in.
@@ -18,20 +18,20 @@ The test for every line: would a skeptical finance partner accept it without ask
 - Map each sub-category to the KPI library: lever, KPIs, direction and system of record.
 - Carry over no roles.
 
-**Step 1. Choose what the case is built on (Rules 51 and 52).** One table card of every use case, sorted by cost, each with its letter, Cowork cost and the KPI it would track; the top two by cost are suggested and highlighted. One question under it:
+**Step 1. Choose what the case is built on (Rules 51 and 52).** One table card of every sub-category, sorted by cost, each with its letter, Cowork cost and the KPI it would track; the top two by cost are suggested and highlighted. One question under it:
 - **Yes, use A and B:** the suggested two with their rank-1 KPIs.
 - **Change a KPI:** keep the suggested two; one KPI card, the suggested KPI first.
-- **Pick other use cases:** tap up to 3 in a list of every use case (one page of up to 15, in table order; it scrolls), then always the KPI card for those rows, the suggested KPI first. In an export with more than 15 use cases, the list starts at the export's categories, or its domains when categories do not solve it (Rule 53).
+- **Pick other sub-categories:** tap up to 3 in a list of every sub-category (one page of up to 15, in table order; it scrolls), then always the KPI card for those rows, the suggested KPI first. More than 3 tapped: ask once which 3; the deck never covers more than 3 (Rule 45). In an export with more than 15 sub-categories, the list starts at the export's categories, or its domains when categories do not solve it (Rule 53).
 - **Skip KPIs** ("Stay with assisted hours for now"): the Skip KPIs path. No KPI questions are asked.
 
-**Step 2 (KPI card, when shown).** One question per chosen use case.
+**Step 2 (KPI card, when shown).** One question per chosen sub-category.
 - Options come from the KPI and question library (`cowork_kpi_question_library.csv`): the sub-category's three KPIs in rank order, the first marked "(suggested)", each a leading activity metric (Rule 37) with a one-line note on what it counts. A KPI the user types is accepted.
 - No role question is asked (Rule 22).
 
 **Step 4 (KPI case only). Questions for each chosen KPI.** Each KPI's questions open with the line linking the KPI to its objective (session intro, Moment 4).
 - The KPI's lens decides which numbers are needed; the library supplies the starting wording, answer ranges and default for each.
 - Every question is adapted before it is asked, following the question guide (Part 8): the team's own nouns, per-person counts for output (Rule 47), the shared queue for work waiting, ranges fitted to the industry, as people know the number, typical week for routine work, a typed answer first with ranges as the fallback, and a quiet "don't know".
-- The team time question is asked once per priority use case. Identical questions across KPIs of one use case are asked once.
+- The team time question is asked once per priority sub-category. Identical questions across KPIs of one sub-category are asked once.
 - A KPI the user types in gets questions written for the session from the lens templates in the guide, labelled as such on the inputs slide.
 - Up to about 10 questions in total; anything beyond uses library defaults, labelled "assumed".
 - **Settings come last**, as the final question: standard settings in one tap, or "Set my own" for the loaded labor rate ($60, $75, $100 or $125 an hour; used only in the cost check) and the share of freed time back into the same work (50%, **70% recommended**, 85% or 100%; 50% is the minimum and nothing lower is accepted; applied to every scenario and to the break-even). On the Skip KPIs path this is the only question.
@@ -49,11 +49,11 @@ The test for every line: would a skeptical finance partner accept it without ask
 |---|---|
 | Cover | Cover |
 | Intro: the master paragraph for this case and the chain from Cowork use to capacity to KPI to objective, with what is measured, derived, modeled and stated | Same, ending at capacity |
-| Summary: KPI scenarios first, cost as the last tile | Summary: effective capacity by use case, cost as the last tile |
+| Summary: KPI scenarios first, cost as the last tile | Summary: effective capacity by sub-category, cost as the last tile |
 | Your inputs: every answer, its modeled value and where it is used | Your inputs |
 | How the scenarios are built, showing the recapture rate | How capacity is measured, showing the recapture rate |
-| One slide per selected KPI | Use-case table: what Cowork did, effective capacity at 10%, 20% and 40%, and the suggested KPI and lever |
-| Other use cases: capacity only, at three levels of team time, with the KPI to watch (Rule 42) | (covered by the table) |
+| One slide per selected KPI | Sub-category table: what Cowork did, effective capacity at 10%, 20% and 40%, and the suggested KPI and lever |
+| Other sub-categories: capacity only, at three levels of team time, with the KPI to watch (Rule 42) | (covered by the table) |
 | Cost check: break-even and stress test, both at the recapture rate | Cost check, same |
 | Measurement plan | Measurement plan: how to add KPIs later |
 | Appendix | Appendix |
@@ -77,7 +77,7 @@ Deck order:
 2. Summary
 3. How the scenarios are built
 4. Priority KPI slides
-5. Other use cases
+5. Other sub-categories
 6. Cost check
 7. Measurement plan
 8. Appendix
@@ -100,13 +100,13 @@ The export models them from task completion, estimated human minutes and Cowork'
 - State the gap without a story to explain it.
 
 **Rule 6. Sessions and sub-category rows are not additive.**
-State the shown total and the unshown remainder once, in a source line. Suppressed is not zero.
+State the shown total and the unshown remainder once, in a source line. Suppressed is not zero. One session can count in more than one sub-category, so when the export has no period total and the rows are added up, the sessions read "up to N" and the notes say why.
 
 ---
 
 ## Part 3. Connecting Cowork to the KPI: more, faster, better
 
-**Rule 7. Every use case moves its KPI through one primary lever.**
+**Rule 7. Every sub-category moves its KPI through one primary lever.**
 
 | Lever | What Cowork adds | Model | KPI unit | Upper bound |
 |---|---|---|---|---|
@@ -153,7 +153,7 @@ That covers insights, reports and meetings. KPI counts stay counts.
 - `break-even hours = billed cost ÷ labor rate`
 - `per user = break-even hours ÷ users`
 
-Show it for the group, and for each use case in one table.
+Show it for the group, and for each sub-category in one table.
 
 **Rule 15. Stress-test the modeled input in plain terms.**
 - Show bars in hours: Cowork's modeled work if the model is 5, 10 and 20 times too high.
@@ -161,7 +161,7 @@ Show it for the group, and for each use case in one table.
 - State the break point in one line: "the model would have to be N times too high before the cost is not covered".
 - No "how to read" box and no percentages of percentages. Tiles show modeled hours, hours needed and the break point.
 
-**Rule 14a. The break-even page shows, per use case and for the group:**
+**Rule 14a. The break-even page shows, per sub-category and for the group:**
 - users
 - cost per user
 - the break-even at the chosen recapture rate, in hours each user must get back a month
@@ -203,7 +203,7 @@ The appendix lists them, and source lines use them.
 **Rule 21. Anything the customer cannot answer becomes a scenario. It is never a question to someone outside the session.**
 
 **Rule 22. Name no roles.**
-- Describe people by the use case they used Cowork for, for example "the 7 people who used Cowork for CRM work".
+- Describe people by the sub-category they used Cowork for, for example "the 7 people who used Cowork for CRM work".
 - Never infer a role from a category or sub-category name. "CRM" does not mean sellers.
 - The flow does not ask for roles.
 
@@ -213,10 +213,10 @@ The appendix lists them, and source lines use them.
 - The stress test uses the same break-even hours.
 - The summary states how the headline figures move at one other recapture rate.
 
-**Rule 24. When a use case has more than one KPI, show them as alternatives.**
+**Rule 24. When a sub-category has more than one KPI, show them as alternatives.**
 - Each selected KPI gets its own slide and scenarios. Each is computed at the full effective capacity, and labeled "alternatives; the same capacity cannot be counted twice".
 - If the user allocates capacity across the KPIs (for example 60/40), apply the split. The KPIs may then be shown as additive.
-- Do not sum KPI effects across one use case's alternatives in the summary. Show the first-selected KPI there.
+- Do not sum KPI effects across one sub-category's alternatives in the summary. Show the first-selected KPI there.
 
 **Rule 25. Every label explains itself.**
 - Chart titles name the unit and who it covers, for example "Extra customer engagements a month, all 7 people".
@@ -257,18 +257,18 @@ Before and after (Voice of the Customer notes):
 | Extra capacity = 270.2 / 512 = 53%. At 70% used: 53% x 70% = 36.9%. Coverage = 15% x 1.369 = 20.5%. 50% used: 15% x (1 + 26.4%) = 19.0%. | Start with 100 feedback items; today about 15 get analyzed. Their own time: 8 x 160 x 40% = 512 hours. Cowork did 270 hours; 70% counts: 189 hours. 189 on top of 512 is 37% more analysis time. 37% more time analyzes 37% more items: 15 x 37% = 5.5 more. Result: 20.5 of every 100. At 50% put to use: 135 hours count, 26% more time, 4.0 more items, 19.0%. |
 
 
-**Rule 29. Each use case is read through one lens, and the slide says which.**
+**Rule 29. Each sub-category is read through one lens, and the slide says which.**
 The same extra capacity can make a team faster or let it do more, but not both at once. A slide that mixes the two makes the numbers impossible to follow.
-- **Pick one lens per use case: faster, more or better.** Name it in the eyebrow (for example "OTHER USE CASES · FASTER") and define it in one plain sentence under the title.
+- **Pick one lens per sub-category: faster, more or better.** Name it in the eyebrow (for example "OTHER SUB-CATEGORIES · FASTER") and define it in one plain sentence under the title.
   - Faster: the same amount of work, finished in less time.
   - More: more work finished in the same time.
   - Better: a higher share or quality of the same work.
-- **Count the capacity once.** A use case shown as faster is never also shown as more.
+- **Count the capacity once.** A sub-category shown as faster is never also shown as more.
 - **Faster is shown as less time, never as a share of the old time.** On a slide write "30% less time" and "5.5 → 3.8 days". Never write "70% as long", which readers can take as 70% longer. The notes may show the step "100 / 143 = 70% of the time it took before, 30% less".
 - **Faster is shown in time units, before and after**, for example "a 4-week approval takes about 3.3 weeks". Never print a "% faster" or "% sooner" figure next to a "% more capacity" figure; the two differ and readers take them for the same number.
   - The chain includes the step that links them: "122 done in the time 100 took, so each takes 82% as long".
 - **More is shown as a count per 100**, for example "for every 100 done today, about 119". State the demand limit: it holds only while enough work is waiting.
-- **Other use cases show capacity only (Rule 42).** One page covers every use case the user did not prioritise, whatever its lens.
+- **Other sub-categories show capacity only (Rule 42).** One page covers every sub-category the user did not prioritise, whatever its lens.
 
 **Rule 30. Every KPI page carries a "How we got here" chain, not a list of facts.**
 - The chain is 3 to 5 numbered steps that read top to bottom. Each step is one short line with one new number and its unit.
@@ -280,9 +280,9 @@ The same extra capacity can make a team faster or let it do more, but not both a
 **Rule 31. No images in the deck.** No generated or searched pictures, the cover included. Grounds are flat colour; every visual is built from shapes and text.
 
 
-**Rule 33. An assumption the user did not give is labelled where it appears.** When the tool fills an input the session did not ask for (for example team time on non-priority use cases), the column header or label says "assumed", the subtitle says the user was not asked, and the notes say why. A subtitle alone is not enough.
+**Rule 33. An assumption the user did not give is labelled where it appears.** When the tool fills an input the session did not ask for (for example team time on non-priority sub-categories), the column header or label says "assumed", the subtitle says the user was not asked, and the notes say why. A subtitle alone is not enough.
 
-**Rule 32. Every number on a slide is computed from this case.** No figure is typed into the generator by hand, and no example is carried over from another case. Worked examples on the method slide use this case's own use cases. Before the build, a number check compares every figure on the slides with the values computed from this case's export and inputs; any figure it cannot trace stops the build.
+**Rule 32. Every number on a slide is computed from this case.** No figure is typed into the generator by hand, and no example is carried over from another case. Worked examples on the method slide use this case's own sub-categories. Before the build, a number check compares every figure on the slides with the values computed from this case's export and inputs; any figure it cannot trace stops the build.
 
 
 **Rule 34. Questions come from the library, adapted to the team; none are improvised.** The lens fixes which numbers are asked. The library gives the starting wording, ranges and defaults. The question guide says how to adapt them to the team's nouns, size and industry. A question that does not make sense for the team (the library's "skip if" condition) is replaced by the next KPI, never forced. Questions for user-typed KPIs follow the lens templates and are labelled as written for the session.
@@ -290,17 +290,17 @@ The same extra capacity can make a team faster or let it do more, but not both a
 
 **Rule 35. Every deck opens with a clean intro slide.** Right after the cover, one slide introduces the idea to a reader who has not seen it. It has two parts and nothing else: no tables, no band, no second message.
 
-First, a two-sentence paragraph: each row follows one use case (the hours Cowork did, the time the team gets back and puts into the same work, the KPI that time can move, the objective it serves); the KPI moves are estimates until measured.
+First, a two-sentence paragraph: each row follows one sub-category (the hours Cowork did, the time the team gets back and puts into the same work, the KPI that time can move, the objective it serves); the KPI moves are estimates until measured.
 
-Second, one chain per priority use case, stacked so each use case reads across to its own KPI and what it can lead to (Rules 45, 46). Column labels give the link and how sure it is:
-1. Use case: the hours Cowork did on it (measured, usage export).
+Second, one chain per priority sub-category, stacked so each sub-category reads across to its own KPI and what it can lead to (Rules 45, 46). Column labels give the link and how sure it is:
+1. Sub-category: the hours Cowork did on it (measured, usage export).
 2. Time back: hours put to use, up to the team's own time on the work (derived from the inputs).
 3. KPI move: the change from today (modeled until owners measure it).
 4. Can lead to: the outcome the KPI can lead to over time, from the KPI library (not estimated; Rule 46).
-Other use cases get one line under the rows. On the Skip KPIs path the chain ends at capacity.
+Other sub-categories get one line under the rows. On the Skip KPIs path the chain ends at capacity.
 
 
-**Rule 36. The deck ends with the answer to "these are only modeled gains".** Two appendix slides follow the main appendix. The first gives two options, both read from the KPI owner's own systems: measure the actuals where the KPI is already tracked, or decide now where the freed time goes so the gain is realized. It closes with a one-sentence suggested answer. Hours given back are never offered as proof of ROI. The second is the realization plan: for each KPI, the system of record, today's baseline (labelled as the user's estimate until read from the system), the target (the recapture-rate scenario), where the freed time goes and when the owner is named. Every figure comes from the case.
+**Rule 36. The deck ends with the answer to "these are only modeled gains".** Two appendix slides follow the main appendix. The first gives two options, both read from the KPI owner's own systems: measure the actuals where the KPI is already tracked, or decide now where the freed time goes so the gain is realized. It closes with a one-sentence suggested answer. Hours given back are never offered as proof of ROI. The second is the realization plan: for each KPI, the system of record, today's baseline (labelled as the user's estimate until read from the system), the target (the recapture-rate scenario), where the freed time goes and when the owner is named. Every figure comes from the case. Rows are 13pt; three long rows drop to 12pt, and if they still leave no room the weekly line under the table moves to the notes.
 
 
 **Rule 37. KPIs are leading activity metrics the owner can watch move in real time.** The KPI is the activity the freed capacity goes into, counted where the team already logs it: customer meetings held, accounts contacted, outreach sent, proposals sent, pipeline created, opportunities advanced, cases worked, reviews completed, site visits made. Coverage of a list the team already keeps (the share of top accounts met this month, the share of open opportunities with a dated next step) and flow times read live from a tracker (days to first response) also qualify. These move within days of the time being put to use, so the owner can confirm them in the system without waiting a quarter.
@@ -323,26 +323,28 @@ Other use cases get one line under the rows. On the Skip KPIs path the chain end
 
 **Rule 41. Check whether the waiting work runs out.** When a count's upper limit is the work waiting, compare it with the extra activity a month. If the waiting work would clear in under about a month, the deck keeps the monthly headline and the notes say the waiting work clears in under a month. This is not asked (Rule 48).
 
-**Rule 42. A KPI move is modeled only where the user gave today's starting point.** Use cases the session did not ask about (the non-priority use cases) show capacity only:
+**Rule 42. A KPI move is modeled only where the user gave today's starting point.** Sub-categories the session did not ask about (the non-priority sub-categories) show capacity only:
 - Cowork's hours from the export, the hours put to use, and the extra capacity at three stated levels of team time (two days, one day and half a day a week), so the reader sees how much the result depends on that assumption.
 - The library's first KPI for each, named as where the capacity would show up. No before-and-after figure, no index on a base of 100, no count of extra items.
-- The title states the hours of capacity added at the share put to use. It never states a KPI result for these use cases.
+- The title states the hours of capacity added at the share put to use. It never states a KPI result for these sub-categories.
 - The "Other" bucket and the lens label are left off the slide; the notes name the bucket.
 
 **Rule 43. Describe the data as given; never judge whether it is real.** The tool works from the export and the answers it is handed. It never calls the data synthetic, sample, test, fake or illustrative because of a file name or anything else, on a slide, in the notes or in chat. Source lines name the file type ("usage export") and the session answers. Only an assumption the tool itself chose is labelled illustrative or assumed.
 
 **Rule 44. No total group size; every headcount says which people it counts.** The export holds no group or team size, so the deck never states one: not on the cover, in a title, in the notes or in the file name. Three counts may appear, each labelled:
-- **Cowork users:** the export's period total of distinct users. When the export has no period total, the count reads "at least N" (the largest single use case, since rows overlap) and the notes say so. Cost per user and break-even are always "per Cowork user".
-- **People on a use case:** the distinct users in that use case's row, written as "the N people who used Cowork for {use case}".
+- **Cowork users:** the export's period total of distinct users. When the export has no period total, the count reads "at least N" (the largest single sub-category, since rows overlap) and the notes say so. Cost per user and break-even are always "per Cowork user".
+- **People on a sub-category:** the distinct users in that sub-category's row, written as "the N people who used Cowork for {sub-category}".
 - No other headcount is used.
 
 ---
 
-**Rule 45. Show each KPI as a change from today, and keep each use case on its own line.** Readers grasp a change faster than two levels.
+**Rule 45. Show each KPI as a change from today, and keep each sub-category on its own line.** Readers grasp a change faster than two levels.
 - Summary title, tiles and intro chain state each KPI as a signed change with its unit and window: "+70 candidate screens a month", "−1.5 days per finalist", "+7 pts". The tile label carries before → after.
 - The summary explains at most two KPIs in plain words (what Cowork did, the capacity, the change, before → after). The third point is the cost line. No takeaway band: the tiles and the two explanations carry it.
-- The intro slide stacks one chain per priority use case (use case hours → time back → KPI move → can lead to), with column labels saying how sure each link is. Other use cases get one line under the rows. The intro paragraph is two sentences.
+- The intro slide stacks one chain per priority sub-category (sub-category hours → time back → KPI move → can lead to), with column labels saying how sure each link is. Other sub-categories get one line under the rows. The intro paragraph is two sentences.
 - The inputs slide title says these are the user's inputs and what they set. Each "Used for" cell names the slide and what the input does there ("Slide 7: the starting level").
+- With three sub-categories (or rows that would not fit one per line), the inputs are grouped: each sub-category's KPI row (its name, "KPI: …" with the lever, and "Slide N: the KPI this work moves") heads its inputs, which drop the sub-category in front and say only their job; the answer and its modeled value share one column ("About a day a week → 512 hrs a month (16 people)"). Nothing runs off the slide and nothing is set under 12pt. When space runs out, in this order: a one-line title lifts the table; inputs the KPI slides do not use (a hands-on time; for a count, the waiting work or the volume the headline does not use) go to the notes; input names get shorter (full names in the notes); last, answered inputs go to the notes from the bottom up, never a KPI or share-of-time row. Whatever leaves the table is named in the notes, and the source line says how many ("Two more inputs are in the speaker notes for space").
+- The case covers at most three sub-categories. If more arrive, the deck builder keeps the three with the highest Cowork cost, in the order chosen, says so in the build output and the notes, and the rest show capacity only with the other sub-categories.
 - On each KPI chart the "Without Cowork" bar is grey, the scenarios are blue and the chosen share is the accent.
 
 **Rule 46. Say only what the user said; hedge what follows from the KPI.** The session does not ask for objectives, so the deck never presents one as the group's.
@@ -350,14 +352,14 @@ Other use cases get one line under the rows. On the Skip KPIs path the chain end
 - Nothing is labelled "stated by the group", "stated by you" or "yours" unless the user said it in the session.
 - Column notes and eyebrows use plain words, not "X · Y" labels ("From the usage export", "PRIORITY 1: INTERVIEWING").
 
-**Rule 47. Ask output counts per person; the tool does the multiplying.** "The team" means different things to different people, and the deck applies the answer to every Cowork user in that use case.
-- Volume questions ("how many X a week or month") ask for the average per person ("On average, how many tickets does one person resolve in a typical week?"), with ranges for one person. The tool multiplies by the use case's user count from the usage export and shows the working on the inputs slide ("4 x 22 people = 390 a month") and in the notes.
+**Rule 47. Ask output counts per person; the tool does the multiplying.** "The team" means different things to different people, and the deck applies the answer to every Cowork user in that sub-category.
+- Volume questions ("how many X a week or month") ask for the average per person ("On average, how many tickets does one person resolve in a typical week?"), with ranges for one person. The tool multiplies by the sub-category's user count from the usage export and shows the working on the inputs slide ("4 x 22 people = 390 a month") and in the notes.
 - Work waiting is asked for the shared queue, never per person (adding people's answers would double count). Rates and times per item are neither.
 - A volume answer is never asked or shown as a team total.
 
 **Rule 48. Keep decisions few, short and expected.** Every choice the user did not see coming costs attention.
-- The session has three numbered steps (choose what the case is built on, a few quick questions, the deck). Expectations come first (tester feedback): the first card opens with an intro, the heading "Your Cowork business case: 3 steps, about 8 minutes", one line on what the user gets, and a fill line split into the three steps with the current one filled; the table follows under its own heading. When the export is not attached, the request for it gives the same intro in words, in its own turn. Cowork's question card does not show its header, and the fill line cannot be redrawn after the first card (one card per turn), so every question's text starts with squares, one per block the user goes through (choosing use cases and KPIs, then one per use case, then settings), filled up to the current block: "■□□□ Build the case on A and B…?", "■■□□ Production Planning: …", "■■■■ Last one: …". The squares are the only counter in the questions; no "Step N of 3" beside them. The count follows the choices: two use cases make four squares, three make five, Skip KPIs makes two. The reply with the deck carries no squares. Step 2 asks one card per use case, so the squares move at each new card and the card's page counter shows progress within it.
-- Defaults come first: the top 2 use cases by cost and their rank-1 KPIs, confirmed in one tap; standard settings in one tap, asked last. Each kind of change is one tap away (Rule 52).
+- The session has three numbered steps (choose what the case is built on, a few quick questions, the deck). Expectations come first (tester feedback): the first card opens with an intro, the heading "Your Cowork business case: 3 steps, about 8 minutes", one line on what the user gets, and a fill line split into the three steps with the current one filled; the table follows under its own heading. When the export is not attached, the request for it gives the same intro in words, in its own turn. Cowork's question card does not show its header, and the fill line cannot be redrawn after the first card (one card per turn), so every question's text starts with squares, one per block the user goes through (choosing sub-categories and KPIs, then one per sub-category, then settings), filled up to the current block: "■□□□ Build the case on A and B…?", "■■□□ Production Planning: …", "■■■■ Last one: …". The squares are the only counter in the questions; no "Step N of 3" beside them. The count follows the choices: two sub-categories make four squares, three make five, Skip KPIs makes two. The reply with the deck carries no squares. Step 2 asks one card per sub-category, so the squares move at each new card and the card's page counter shows progress within it.
+- Defaults come first: the top 2 sub-categories by cost and their rank-1 KPIs, confirmed in one tap; standard settings in one tap, asked last. Each kind of change is one tap away (Rule 52).
 - Every question is a card and every answer is a tap. The user never has to type; a typed reply is still read, and a KPI named in a card's own text field is the user's own KPI (Part 8, section 3). Questions stay under about 15 words after the step label (the library check blocks over 20); options under 4 words.
 - On slides, freed time is described in the team's own words ("43 hrs back into interviewing"). The model term appears in the notes only; "put to use", "put through" and "recapture" are blocked on slides.
 
@@ -365,11 +367,13 @@ Other use cases get one line under the rows. On the Skip KPIs path the chain end
 
 **Rule 50. Never report a deck that was not verified.** After the build, the deck is read back and checked against the build manifest (slide count and every slide title). A failed create or edit is retried once, resending only what is missing. If it still fails, the reply says so plainly and shows the plain-text summary (`summary.md`) as the fallback, with an offer to retry. "Ready" is said only after the check passes.
 
-**Rule 51. Show the choices before asking to confirm them.** The user may never have opened the export, so a pick they cannot see is a guess. The first turn draws the use-case table as a card (every use case by cost, its letter, its Cowork cost and the KPI it would track, the suggested two highlighted), and the title says why they are suggested: where the team used Cowork most. The first question goes under it in the same turn; the table card stays on screen above the question card (tested 14 Dec 2026). Never list use cases inside a question card's text: it runs together into one line. If the table card cannot be drawn, the plain-text table is sent on its own and the reply is one word or a few letters.
+**Rule 51. Show the choices before asking to confirm them.** The user may never have opened the export, so a pick they cannot see is a guess. The first turn draws the sub-category table as a card (every sub-category by cost, its letter, its Cowork cost and the KPI it would track, the suggested two highlighted), and the title says why they are suggested: where the team used Cowork most. The first question goes under it in the same turn; the table card stays on screen above the question card (tested 14 Dec 2026). Never list sub-categories inside a question card's text: it runs together into one line. If the table card cannot be drawn, the plain-text table is sent on its own and the reply is one word or a few letters.
 
-**Rule 52. A change of use case and a change of KPI are two decisions, made in that order.** Changing a use case is a priority choice (which work the case is about). Changing a KPI is a measurement choice (which number the team can read by Day 90). So "Change a KPI" and "Pick other use cases" are separate options. "Change a KPI" keeps the suggested use cases and opens the KPI card at once. "Pick other use cases" opens a tap list of every use case (multi-select, one page of up to 15 in table order, each with its cost and KPI) and then always opens the KPI card for those rows, suggested KPI first, so a user who changes both does it in order and a user who changes only the use case keeps each KPI in one tap. The table shows one KPI per use case; the card says each has three to choose from, so nobody drops a use case only because of its first KPI. The KPI is fixed before the quick questions, because those questions are written in the KPI's unit. A KPI the user names in the card's own text field ("Describe another option") is kept as their own and follows Part 8, section 3; no option is added for it.
+**Rule 52. A change of sub-category and a change of KPI are two decisions, made in that order.** Changing a sub-category is a priority choice (which work the case is about). Changing a KPI is a measurement choice (which number the team can read by Day 90). So "Change a KPI" and "Pick other sub-categories" are separate options. "Change a KPI" keeps the suggested sub-categories and opens the KPI card at once. "Pick other sub-categories" opens a tap list of every sub-category (multi-select, one page of up to 15 in table order, each with its cost and KPI) and then always opens the KPI card for those rows, suggested KPI first, so a user who changes both does it in order and a user who changes only the sub-category keeps each KPI in one tap. The table shows one KPI per sub-category; the card says each has three to choose from, so nobody drops a sub-category only because of its first KPI. The KPI is fixed before the quick questions, because those questions are written in the KPI's unit. A KPI the user names in the card's own text field ("Describe another option") is kept as their own and follows Part 8, section 3; no option is added for it.
 
-**Rule 53. Large exports are rolled up one level at a time: Category first, then Domain.** Grouping adds a card, so it is used only when it saves more than it costs. Up to 15 use cases, there is no grouping: one table, and a tap list on one page of one card (it scrolls; with no back button, a second page would hide the first). Past 15, the use cases are rolled up to their categories when that solves it: at least 2 and no more than 15 categories, and no more than half as many categories as use cases. Only when categories do not solve it are they rolled up to domains, on the same halving test (domains are the top level, so they are not capped at 15). If neither solves it, the table shows the top 15 by cost; the rest go into the deck as extra capacity and can be picked by typing a name. The first card still suggests the two use cases with the highest Cowork cost, with their KPIs, so the default stays one tap. Below them it lists the categories (or domains) by Cowork cost, each with its number of use cases, its cost and its largest use case: up to 12 open; past 12, the top 10 open and the rest folded. "Pick other use cases" asks for up to 3 of them, then lists the use cases in them. After domains, it asks for categories first when the domains picked still hold more than 15 use cases and their categories solve it. Groups are named exactly as the export names them, Category and Domain. They are never called functions, teams or departments: the export says what kind of work was done, not who did it or where they sit. The deck is unchanged: the other-use-cases slide shows the seven largest and lists the rest in the notes. It does not add up capacity by category or domain, because people who work in several of them would be counted more than once (Rule 44).
+**Rule 53. Large exports are rolled up one level at a time: Category first, then Domain.** Grouping adds a card, so it is used only when it saves more than it costs. Up to 15 sub-categories, there is no grouping: one table, and a tap list on one page of one card (it scrolls; with no back button, a second page would hide the first). Past 15, the sub-categories are rolled up to their categories when that solves it: at least 2 and no more than 15 categories, and no more than half as many categories as sub-categories. Only when categories do not solve it are they rolled up to domains, on the same halving test (domains are the top level, so they are not capped at 15). If neither solves it, the table shows the top 15 by cost; the rest go into the deck as extra capacity and can be picked by typing a name. The first card still suggests the two sub-categories with the highest Cowork cost, with their KPIs, so the default stays one tap. Below them it lists the categories (or domains) by Cowork cost, each with its number of sub-categories, its cost and its largest sub-category: up to 12 open; past 12, the top 10 open and the rest folded. "Pick other sub-categories" asks for up to 3 of them, then lists the sub-categories in them. After domains, it asks for categories first when the domains picked still hold more than 15 sub-categories and their categories solve it. Groups are named exactly as the export names them, Category and Domain. They are never called functions, teams or departments: the export says what kind of work was done, not who did it or where they sit. The deck is unchanged: the other-sub-categories slide shows the seven largest and lists the rest in the notes. It does not add up capacity by category or domain, because people who work in several of them would be counted more than once (Rule 44).
+
+**Rule 54. Call each level by A365's name; the case works at sub-category.** A365 sorts Cowork work into four levels, broad to specific: domain, category, sub-category, use case. The export, the KPI library and the case all work at sub-category, so cards, questions, slides, notes and the README call the rows sub-categories, and a sentence about one names it ("Interviewing & Selection", not "this sub-category"). "Use case" is A365's level below and appears only where the levels are explained: once on the first card ("Sub-categories are A365's level above use cases"), on the method slide ("domain > category > sub-category > use case") and in the README. KPI library text that names the work itself, such as "AI use cases assessed", stays as written. The group is what was exported from A365 ("your group's export"); the people on a sub-category are "the N people who used Cowork for {sub-category}" (Rule 44). Roll-ups are categories and domains (Rule 53).
 
 ## Part 6. Checks before the deck ships
 
@@ -396,25 +400,27 @@ Other use cases get one line under the rows. On the Skip KPIs path the chain end
 | Number trace | Every figure on a slide traces to this case's export, inputs or computed results (Rule 32) |
 | Questions from the library | Every question on the inputs slide maps to a library slot or is labelled as written for the session (Rule 34) |
 | Writing lint | `lint.py` reports any blocking hit on slide text or speaker notes |
-| One lens per use case | Each use case is labelled faster, more or better; faster is shown in time units; no "% faster" beside "% more capacity" (Rule 29) |
+| One lens per sub-category | Each sub-category is labelled faster, more or better; faster is shown in time units; no "% faster" beside "% more capacity" (Rule 29) |
 | How we got here | Every KPI page has a numbered chain ending in the KPI result (Rule 30) |
 | Notes are followable | Each number in the notes comes from a line a reader can follow (Rule 28); no bare multipliers |
 | Leading KPI check | a modeled KPI is a lagging outcome, or a count is per quarter or year (Rule 37) |
 | Today-only questions | a question asks for a target, goal, standard or what a number should be (Rule 38) |
 | Round results | a KPI result shows false precision, such as 60.2 sessions or 53.9% (Rule 40) |
-| Unasked use cases | a non-priority use case shows a KPI move, a before-and-after figure or an index on 100 (Rule 42) |
+| Unasked sub-categories | a non-priority sub-category shows a KPI move, a before-and-after figure or an index on 100 (Rule 42) |
 | Headcount check | a total group size appears anywhere, or a per-user figure does not say "per Cowork user" (Rule 44) |
 | Outcome check | the intro's last column is not "Can lead to" from the KPI library, a slide says "stated by" or "yours" for something the user did not say, or a slide carries an "X · Y" label (Rule 46) |
 | Volume check | a volume question asks for a team total, or a per-person answer is not multiplied by the export's user count with the working shown (Rule 47) |
 | Delivery check | a reply says the deck is ready before the read-back check passes (Rule 50) |
 | Decision check | a question is asked outside a card, a card has no step or row label, or a slide says "put to use" (Rule 48) |
-| Progress check | the first card does not open with the intro heading (3 steps, about 8 minutes), the line on what the user gets and the fill line, a question does not start with squares counting choosing, one block per use case and settings, a question also says "Step N of 3", or the reply with the deck carries squares (Rule 48) |
-| Grouping check | an export with more than 15 use cases lists every use case on the first card, rolls up to domains when categories would solve it, or a category or domain is called a function, team or department (Rule 53) |
-| Choice check | the use cases are listed inside a question card's text, a choice asks the user to type, a card adds its own "other" option (the card's text field already takes one), a KPI-only change asks for use cases, or a use-case change skips the KPI card (Rules 51 and 52) |
+| Progress check | the first card does not open with the intro heading (3 steps, about 8 minutes), the line on what the user gets and the fill line, a question does not start with squares counting choosing, one block per sub-category and settings, a question also says "Step N of 3", or the reply with the deck carries squares (Rule 48) |
+| Grouping check | an export with more than 15 sub-categories lists every sub-category on the first card, rolls up to domains when categories would solve it, or a category or domain is called a function, team or department (Rule 53) |
+| Choice check | the sub-categories are listed inside a question card's text, a choice asks the user to type, a card adds its own "other" option (the card's text field already takes one), a KPI-only change asks for sub-categories, or a sub-category change skips the KPI card (Rules 51 and 52) |
 | Change check | a summary tile, summary title or intro KPI move shows a level instead of a signed change from today (Rule 45) |
 | Data-origin check | a slide, note or chat message calls the data synthetic, sample, test or fake (Rule 43) |
 | Waiting-work check | a count capped by waiting work clears in under a month and the user was not shown the headline options (Rule 41) |
-| Alternatives check | KPI effects from one use case are summed without a capacity split |
+| Alternatives check | KPI effects from one sub-category are summed without a capacity split |
+| Level-name check | a card, question, slide or note calls the rows use cases, outside the explanation of A365's levels and library text that names the work (Rule 54) |
+| Inputs fit check | the inputs table runs off the slide or is set under 12pt, three sub-categories are not grouped one KPI row each, an input left off the table is not named in the notes and counted on the slide, or the case covers more than three sub-categories (Rule 45) |
 
 ## Part 7. Writing rules (chat and deck)
 
@@ -506,7 +512,7 @@ Never call assisted hours "time saved" or "hours returned".
 | a 10-day request takes about 9.1 days | 8.8% faster, alone |
 | limit | ceiling, floor |
 
-**15. Name no roles.** Describe people by the use case they used Cowork for, for example "the 7 people who used Cowork for CRM work". A role word appears only if the user typed it.
+**15. Name no roles.** Describe people by the sub-category they used Cowork for, for example "the 7 people who used Cowork for CRM work". A role word appears only if the user typed it.
 
 ### Banned words and phrases
 
@@ -527,6 +533,7 @@ unlock · unleash · leverage (as a verb) · empower · transform / transformati
 | Unexplained multiplier (notes) | `x 1.37`, `/ 1.22`, `(1 + ...)`, a line starting "Math:" | Blocking |
 | Time as a share of before | `70% as long` on a slide (write "30% less time" and before → after) | Blocking |
 | Percent faster on a slide | `18% sooner`, `9% faster` (write before and after times instead) | Blocking |
+| Old level name | "use case" outside "sub-category > use case" and outside library or answer text for this export's rows (Rule 54) | Blocking |
 | Short fragment | a sentence of 6 words or fewer, no digit, ends with a period (source labels exempt) | Warning |
 | Title without a number | a slide title with no digit (exempt slides listed in Rule 1) | Warning |
 | Em dashes | more than one per text block | Warning |
@@ -535,11 +542,11 @@ unlock · unleash · leverage (as a verb) · empower · transform / transformati
 
 | Where | Earlier wording | Rewrite |
 |---|---|---|
-| Framework title | Hours are the floor, not the case | Each use case moves one KPI by doing more, doing it faster or doing it better |
+| Framework title | Hours are the floor, not the case | Each sub-category moves one KPI by doing more, doing it faster or doing it better |
 | Framework subtitle | Finance funds outcomes. Assisted hours only prove the minimum. | Cowork's work is the assisted hours in the usage export: hours of work a person would otherwise have done, as modeled by the product. |
-| Break-even title | Every use case clears a low hurdle | At 70% put to use, break-even is 3.9 hours per user a month; the model shows 102 |
+| Break-even title | Every sub-category clears a low hurdle | At 70% put to use, break-even is 3.9 hours per user a month; the model shows 102 |
 | Stress test | How to read a bar: each bar divides 99 by the assisted hours left after the overstatement | Even if Cowork's modeled hours are 20 times too high, they still cover the cost |
-| Other use cases | Effective capacity 1.7–6.9%; 3.3% faster | New dashboards about 9% sooner: a 10-day request takes about 9.1 days |
+| Other sub-categories | Effective capacity 1.7–6.9%; 3.3% faster | New dashboards about 9% sooner: a 10-day request takes about 9.1 days |
 | CRM band | Admin time sets the ceiling | Admin time sets the limit |
 | Break-even source | modeled, not observed | derived (hours × $75 × 70%) from modeled hours |
 | Funding slide | Approve $5.6K for 90 days | (removed: the deck makes no ask) |
@@ -572,13 +579,13 @@ Read the library row, then adjust it with what the session already knows. Ask th
 
 1. **Use the team's own nouns.** Replace the library's {item} and {work} with the words the user used or the sub-category name, for example "periodic KYC review" for a bank and "client file review" for a wealth manager.
 2. **Fit the counting unit to the team size.** People know queue numbers for the team and output numbers for themselves.
-   - Ask "per person" for how much of something gets done ("On average, how many proposals does one person submit in a typical month?"). Ask for the average, never "you personally": the person answering may not do the work themselves. Every volume question in the library is worded this way, with ranges for one person. The tool multiplies the answer by the export's user count for that use case (Rule 47). Where work is shared (one proposal, several people), ask what each person leads or owns, so it is not counted twice.
+   - Ask "per person" for how much of something gets done ("On average, how many proposals does one person submit in a typical month?"). Ask for the average, never "you personally": the person answering may not do the work themselves. Every volume question in the library is worded this way, with ranges for one person. The tool multiplies the answer by the export's user count for that sub-category (Rule 47). Where work is shared (one proposal, several people), ask what each person leads or owns, so it is not counted twice.
    - Ask about the shared queue, not "the team", for work waiting ("How many are waiting in the queue your group works today?"). Never ask a team total for output: people picture different teams. Scale the library's ranges, which are written for a team of 10, by users ÷ 10, then round to friendly numbers (10, 25, 50, 100, 250, 500, 1,000).
    - If the team is larger than 30, offer per-week figures for fast-moving queues (alerts, tickets, claims), and say so in the question.
 3. **Fit the ranges to the industry and scale.** Write bands whose midpoints are round numbers. Use the row's `adapt` note. A global bank's onboarding time is longer than a credit union's; a 70-person contact centre handles more tickets than a 12-person marketing team. Move the bands, never the shape: five ranges, lowest to highest, no gaps, plus "Don't know".
 4. **Check that the question makes sense to this team.** Use the row's `skip_if` note. If the team does not own the step (for example approvals sit with another group), swap to the next KPI in the library or ask the user which KPI they report.
 5. **Skip what the export already answers.** User counts, sessions and assisted hours come from the usage export. Never ask for them.
-6. **Keep it short.** At most 3 questions per use case, and up to about 10 in the whole session after the two global inputs (labor rate and share put to use). Answers get faster, shorter and more uniform later in a session, so the most important questions go first. If the limit is reached, use library defaults for the rest and label them "assumed" on the slide (Rule 33).
+6. **Keep it short.** At most 3 questions per sub-category, and up to about 10 in the whole session after the two global inputs (labor rate and share put to use). Answers get faster, shorter and more uniform later in a session, so the most important questions go first. If the limit is reached, use library defaults for the rest and label them "assumed" on the slide (Rule 33).
 7. **Let people type a number first.** Every question accepts a typed answer ("your best guess is fine"); the five ranges are the fallback for people who cannot name a number. Ranges nudge answers toward their middle, so the ranges must span what is realistic for this team, and the default is never marked as typical.
 8. **Ask routine work as a typical week.** For frequent work (tickets, alerts, reviews) ask "in a typical week" and let the tool convert to months. For rare work (audits, filings) ask over a year and prompt for the last few instances.
 9. **Say why you ask.** Each question screen carries one line on what the answer drives, for example "Used to turn freed hours into extra reviews."
@@ -592,23 +599,23 @@ When the user types a KPI that is not in the library:
 2. Write the slot questions for that lens using the templates in section 1 and the rules in section 2.
 3. Use the closest library row in the same sub-category or category as a reference for units and ranges, and say so in the notes.
 4. Label the inputs slide and the notes: "question written for this session; not from the library".
-5. At delivery, offer to suggest it for the shared library ("Suggest a better KPI for the library" in SKILL.md). The suggestion reuses the KPI and its questions, with answer ranges copied from the library; the user's answers never go in.
+5. At delivery, point the user to the repo's Issues if they want to suggest it for the shared library; the README's Contributing section lists what to include. Nothing is sent from the session.
 
 ### 4. Defaults when the answer is "Don't know"
 
 - Use the library default, adapted with the same scaling as the bands.
 - Label the value "assumed" where it appears on a slide and say why in the notes.
-- Never default the team time for a priority use case without telling the user on the inputs slide.
+- Never default the team time for a priority sub-category without telling the user on the inputs slide.
 
 ### 5. Order of the session
 
 The orienting messages in `cowork_session_intro.md` frame the session: the table card at step 1 (the opening and the case's figures), a note on what each KPI counts at step 2, a KPI-to-objective line before each KPI's questions in step 3, and the recap before the build.
 
-1. Path and priority use cases: the table card and one question (yes, change a KPI, pick other use cases, skip KPIs).
-2. KPI choice per priority use case, only on a change (the library's three KPIs, the suggested one first).
-3. For each priority use case: the team time question, then the slot questions for each chosen KPI, in library order. Merge identical slots across KPIs of the same use case.
+1. Path and priority sub-categories: the table card and one question (yes, change a KPI, pick other sub-categories, skip KPIs).
+2. KPI choice per priority sub-category, only on a change (the library's three KPIs, the suggested one first).
+3. For each priority sub-category: the team time question, then the slot questions for each chosen KPI, in library order. Merge identical slots across KPIs of the same sub-category.
 4. Settings, last: labor rate and share of freed time back into the same work (standard in one tap).
-5. Non-priority use cases get no questions. Their team time and starting points are assumed, shown as ranges, and labelled.
+5. Non-priority sub-categories get no questions. Their team time and starting points are assumed, shown as ranges, and labelled.
 
 ### 6. Checks before the questions are shown
 
@@ -638,12 +645,12 @@ Every deck the tool builds has these pages, in this order. One program, `generat
 | # | Page | Required | Built by | What it must show |
 |---|---|---|---|---|
 | 1 | Cover | Yes | `generate_case.py` | Group, period, the KPIs in the team's words, the two global inputs. Flat ground, no image. |
-| 2 | Intro | Yes | `intro_slide` | A two-sentence paragraph (below) and one chain per priority use case, stacked: use case hours → time back → KPI move (a change from today) → can lead to (library outcome, Rule 46). Column labels say how sure each link is; other use cases get one line (Rule 45). |
+| 2 | Intro | Yes | `intro_slide` | A two-sentence paragraph (below) and one chain per priority sub-category, stacked: sub-category hours → time back → KPI move (a change from today) → can lead to (library outcome, Rule 46). Column labels say how sure each link is; other sub-categories get one line (Rule 45). |
 | 3 | Summary | Yes | `generate_case.py` | Title and tiles show each KPI as a change from today; two KPIs explained in plain words, then the cost line. No takeaway band (Rule 45). |
-| 4 | Your inputs | Yes | `generate_case.py` | Every answer, how it was modeled and where it is used. Unasked inputs labelled "assumed". |
+| 4 | Your inputs | Yes | `generate_case.py` | Every answer, how it was modeled and where it is used. Unasked inputs labelled "assumed". Three sub-categories: grouped under one KPI row each, never under 12pt and never off the slide (Rule 45). |
 | 5 | How the scenarios are built | Yes | `generate_case.py` | The lens model (more, faster, better) and the share of freed time put to use. |
 | 6+ | One page per priority KPI | Yes, one or more | `generate_case.py` | KPI, scenario range, lever, "how we got here" steps, upper bound. |
-| | Other use cases | Optional, one | `generate_case.py` | Capacity only (Rule 42): Cowork's hours, hours put to use, extra capacity at 2 days, 1 day and half a day a week, and the KPI to watch. No KPI move. |
+| | Other sub-categories | Optional, one | `generate_case.py` | Capacity only (Rule 42): Cowork's hours, hours put to use, extra capacity at 2 days, 1 day and half a day a week, and the KPI to watch. No KPI move. |
 | | Cost check: break-even | Yes | `generate_case.py` | Break-even hours per user at the recapture rate. |
 | | Cost check: stress test | Yes | `generate_case.py` | How far off the model can be before cost is not covered. |
 | | Measurement plan | Yes | `generate_case.py` | Day 0, 30, 60, 90. |
@@ -651,17 +658,17 @@ Every deck the tool builds has these pages, in this order. One program, `generat
 | | When the gains are called modeled | Yes | `modeled_gains_slide` | Option 1, measure the actuals in the owner's systems; Option 2, realize the gains by deciding where freed time goes; a one-sentence suggested answer. Never offers hours given back as proof of ROI. |
 | last | Realization plan | Yes | `realization_slide` | One row per KPI: system of record, baseline today (labelled as the user's estimate until read from the system), target at the recapture rate, where the freed time goes, owner named at Day 0. |
 
-On the Skip KPIs path, the intro chain ends at capacity, the KPI pages are replaced by the use-case table, and the realization plan lists the suggested KPIs.
+On the Skip KPIs path, the intro chain ends at capacity, the KPI pages are replaced by the sub-category table, and the realization plan lists the suggested KPIs.
 
 ### The intro paragraph
 
-Written by `intro_paragraph`, two sentences: each row follows one use case (the hours Cowork did, the time the team gets back and puts into the same work, the KPI that time can move, and what that can lead to over time), and the KPI moves are estimates until measured. With one priority use case it reads "The row below follows the use case".
+Written by `intro_paragraph`, two sentences: each row follows one sub-category (the hours Cowork did, the time the team gets back and puts into the same work, the KPI that time can move, and what that can lead to over time), and the KPI moves are estimates until measured. With one priority sub-category it reads "The row below follows the sub-category".
 
 The session's opening message gives the chain in one line (`cowork_session_intro.md`); this slide explains it.
 
 ### Case data the shared pages need
 
-Each priority use case supplies: `use` (what the team used Cowork for), `short` (chain label), `kpi` (in the team's words), `move` (modeled monthly move), `system` (system of record, from the KPI library), `baseline` (today's level, labelled), `target` (the recapture-rate scenario), `queue` (where the freed time goes), `objective`. The case also supplies the industry, total assisted hours, use-case count, users, recapture rate and labor rate. All figures are computed or come from session answers; none are typed in by hand (Rule 32).
+Each priority sub-category supplies: `use` (what the team used Cowork for), `short` (chain label), `kpi` (in the team's words), `move` (modeled monthly move), `system` (system of record, from the KPI library), `baseline` (today's level, labelled), `target` (the recapture-rate scenario), `queue` (where the freed time goes), `objective`. The case also supplies the industry, total assisted hours, sub-category count, users, recapture rate and labor rate. All figures are computed or come from session answers; none are typed in by hand (Rule 32).
 
 ### Checks the build runs
 

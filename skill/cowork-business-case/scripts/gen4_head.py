@@ -67,7 +67,7 @@ def hbars(s,x,y,cx,cy,title,items,maxv,fmt,hl,labw=2300000):
 def h2(s,eyebrow,title,sub): header(s,eyebrow,title,sub)
 R=75; T=1857.38; HRS=918.80
 rows=[("Voice of the Customer",50,270.15,316.45,8),("Customer Needs & Insights",30,69.81,128.46,8),("CRM & Sales Data Mgmt",25,176.41,143.85,7),
-("Dashboards & Visualization",16,26.50,187.80,6),("Adoption & Engagement",7,16.61,87.21,5),("AI Strategy & Use Cases",6,49.98,424.57,5)]
+("Dashboards & Visualization",16,26.50,187.80,6),("Adoption & Engagement",7,16.61,87.21,5),("AI Strategy & Sub-Categories",6,49.98,424.57,5)]
 def k(v): return f"${v/1000:.1f}K"
 SL={}  # slide -> patches
 def start(i):

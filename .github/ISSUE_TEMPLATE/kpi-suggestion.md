@@ -1,9 +1,9 @@
 ---
 name: KPI suggestion
-about: A KPI that fits a use case better than the library's. Fill in the lines as Contributing in the README shows.
+about: A KPI that fits a sub-category better than the library's. Fill in the lines as Contributing in the README shows.
 title: "KPI suggestion: "
 ---
-Use case: 
+Sub-category: 
 KPI: 
 Replaces: 
 Better when: 

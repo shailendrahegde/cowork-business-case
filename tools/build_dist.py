@@ -33,7 +33,7 @@ def with_suggestions(files):
     paths = sorted(glob.glob(os.path.join(ROOT, "contributions", "kpis", "*.json")))
     if not paths:
         return files, []
-    spec = importlib.util.spec_from_file_location("suggest_kpi", os.path.join(SRC, "scripts", "suggest_kpi.py"))
+    spec = importlib.util.spec_from_file_location("kpi_suggestions", os.path.join(ROOT, "tools", "kpi_suggestions.py"))
     K = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(K)
     fields, rows = K.load(os.path.join(SRC, "data", "cowork_kpi_question_library.csv"))

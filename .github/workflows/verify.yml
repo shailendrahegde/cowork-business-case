@@ -20,6 +20,8 @@ jobs:
         run: python3 skill/cowork-business-case/scripts/verify_skill.py
       - name: KPI suggestions are complete and name nothing private
         run: python3 tools/kpi_suggestions.py check
+      - name: Good KPI suggestions are accepted, and malformed or malicious ones refused
+        run: python3 tools/kpi_suggestions.py test
       - name: Rebuild the zip, with merged KPI suggestions in its library
         run: python3 tools/build_dist.py && python3 tools/build_dist.py --check
       - name: Save the rebuilt zip

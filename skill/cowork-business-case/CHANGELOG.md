@@ -2,6 +2,29 @@
 
 Each saved change adds a version. Small fixes and wording bump the second number (0.1 → 0.2). A change to the deck pages, the KPI library or the session flow is also a minor bump until 1.0. 1.0 is the first version tested end to end with a customer export. Each entry lists what changed and why.
 
+## v0.21 (22 Dec 2026)
+
+- Three sub-categories now build every time. Before, every case with three failed on the inputs slide (the table ran off the slide in all 36 test decks). With three, each sub-category's KPI row (its name, "KPI: …" with the lever, "Slide N: the KPI this work moves") heads its inputs, the inputs drop the sub-category in front, and the answer and its modeled value share one column. One or two sub-categories keep the table as before; their decks are unchanged.
+- Never under 12pt and never off the slide. When space runs out, in this order: a one-line title lifts the table; inputs the KPI slides do not use go to the notes; input names get shorter; last, answered inputs go to the notes from the bottom up (never a KPI or share-of-time row). The notes name each one and the source line says how many.
+- The case is held to the top 3. If more than 3 sub-categories reach the deck builder, it keeps the 3 with the highest Cowork cost in the order chosen, prints "Held to 3 sub-categories" for the agent to tell the user, and notes it; the rest show capacity only.
+- Long names: the caption under a KPI chart gets shorter wording instead of running past three lines. The realization plan now measures its bold KPI column as bold (a long KPI name could run out of its cell), drops to 12pt for three long rows, and moves its weekly line to the notes if there is still no room.
+- Checks: verify_skill builds three sub-categories with every input answered and long answers, and a four-sub-category case (86 checks). Rule 45 and the page list describe the grouped inputs; Part 6 adds an inputs fit check.
+- Fixed a line in SKILL.md that still said "use case" (split across two lines, so v0.20's rename missed it).
+
+## v0.20 (22 Dec 2026)
+- The rows are called sub-categories everywhere, A365's own name for the level the export is grouped by. A365 sorts Cowork work into domain > category > sub-category > use case, and the case works at sub-category, so calling the rows use cases was one level off. Cards, questions, slides, notes, the rules and the README now say sub-category, and name the sub-category itself when a sentence is about one (Rule 54).
+- The levels are explained once: the first card says sub-categories are A365's level above use cases, and the method slide gives the four levels. KPI library wording that names the work itself, such as "AI use cases assessed", stays as written.
+- A wording check stops a deck that calls its rows use cases, outside A365's level chain and outside library or answer text for the export's rows. It runs apart from the checks that screen library text, so library KPIs that count use cases still build.
+- What was exported is the group's, as in A365 and the README: "attach your group's Cowork usage export", "Your group used Cowork most for ...".
+- Sessions added up across rows read "up to N" in the notes, since one session can count in more than one sub-category (Rule 6).
+- The method slide keeps the definition of assisted hours and moves its cards down when the subtitle takes two lines. The inputs slide's KPI rows read "the KPI this work moves", which keeps the table on the slide. The number check skips the digits in product names (A365).
+- Internal names follow: `sub_category_table_md`, `pick_level` "sub_category", `progress.sub_categories` and the Skip KPIs page role `subcategories`.
+- Contributing: a suggestion's first line is "Sub-category:"; "Use case:" is still accepted.
+
+## v0.19 (21 Dec 2026)
+- KPI suggestions are made on GitHub only. The README's Contributing section points to the repo's Issues: open an issue with the suggestion's lines (Use case, KPI, Replaces, Better when, Counted as, Item, the questions its kind needs, Why). Nothing is sent from a Cowork session: the skill no longer prepares suggestions or links, and when a user named their own KPI, the reply with the deck points them to the Issues page.
+- The checks on suggestions moved from the skill to the repo (`tools/kpi_suggestions.py`), with the same rules, so the skill zip no longer carries `suggest_kpi.py`.
+
 ## v0.18 (21 Dec 2026)
 - A KPI suggestion is now a few plain lines, the same whether the skill writes them or someone writes them from the README's Contributing section: Use case, KPI, Replaces, Better when, Counted as, Item, the follow-up questions and Why. The item can be singular or plural. A count needs both an Effort question and a Volume question; a time needs one Time question; a share needs one Share question. Answer ranges, defaults, units, what the KPI can lead to, where it is tracked and the standard wording are rebuilt from the library when it is added, never taken from the suggestion.
 - Nothing runs when a suggestion is opened as an issue. The repo owner reads it and adds it with the label `kpi-accepted`, which checks it again, adds the KPI to the library and rebuilds the skill zip; if a check fails, it says which line to fix and takes the label off. This replaces v0.17's automatic pull request, which was never published.
